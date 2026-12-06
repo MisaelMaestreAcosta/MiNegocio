@@ -247,6 +247,96 @@ class MoneyMovements extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Configurable store services such as printing, copies, and scanning (no top-ups).
+class ServiceDefinitions extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().unique()();
+  IntColumn get defaultPriceCop4 => integer().nullable()();
+  IntColumn get estimatedUnitCostCop4 => integer().nullable()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Confirmed counter sales with atomic payment and idempotency key (RN01 / CA10).
+class Sales extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get receiptNumber => text().unique()();
+  TextColumn get saleDate => text()();
+  TextColumn get saleTimestamp => text()();
+  TextColumn get status => text().withDefault(const Constant('CONFIRMED'))();
+  IntColumn get grossTotalCop4 => integer()();
+  IntColumn get returnedTotalCop4 => integer().withDefault(const Constant(0))();
+  IntColumn get netTotalCop4 => integer()();
+  TextColumn get paymentMethod => text()();
+  IntColumn get cashReceivedCop4 => integer().nullable()();
+  IntColumn get changeGivenCop4 => integer().withDefault(const Constant(0))();
+  TextColumn get closureInclusion =>
+      text().withDefault(const Constant('INCLUDED_IN_DECLARED'))();
+  TextColumn get notes => text().nullable()();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Sold product or service line items with frozen historical unit cost (RN01).
+class SaleItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get saleId => text().references(Sales, #id)();
+  TextColumn get lineType => text()();
+  TextColumn get productId => text().nullable().references(Products, #id)();
+  TextColumn get serviceId =>
+      text().nullable().references(ServiceDefinitions, #id)();
+  TextColumn get itemNameSnapshot => text()();
+  IntColumn get quantityMilli => integer()();
+  IntColumn get unitPriceCop4 => integer()();
+  IntColumn get lineSubtotalCop4 => integer()();
+  IntColumn get unitCostSnapshotCop4 => integer().nullable()();
+  TextColumn get costStatus => text()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Idempotent return and exchange headers linked to an original sale (RN03 / CA05).
+class SaleReturns extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get originalSaleId => text().references(Sales, #id)();
+  TextColumn get returnDate => text()();
+  TextColumn get returnType => text()();
+  TextColumn get refundMethod => text()();
+  IntColumn get refundAmountCop4 => integer()();
+  TextColumn get replacementSaleId =>
+      text().nullable().references(Sales, #id)();
+  TextColumn get reason => text()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Returned line items tracking condition (RESELLABLE vs DAMAGED) and reversed cost.
+class SaleReturnItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get saleReturnId => text().references(SaleReturns, #id)();
+  TextColumn get originalSaleItemId => text().references(SaleItems, #id)();
+  IntColumn get quantityReturnedMilli => integer()();
+  TextColumn get itemCondition => text()();
+  IntColumn get refundLineCop4 => integer()();
+  IntColumn get reversedUnitCostCop4 => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Formats a [DateTime] as a local YYYY-MM-DD business date string.
 String formatIsoDate(DateTime date) {
   final y = date.year.toString().padLeft(4, '0');
@@ -270,6 +360,11 @@ String formatIsoDate(DateTime date) {
     PurchaseItems,
     ShoppingListItems,
     MoneyMovements,
+    ServiceDefinitions,
+    Sales,
+    SaleItems,
+    SaleReturns,
+    SaleReturnItems,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -286,7 +381,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -300,6 +395,13 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(purchaseItems);
         await m.createTable(shoppingListItems);
         await m.createTable(moneyMovements);
+      }
+      if (from < 3) {
+        await m.createTable(serviceDefinitions);
+        await m.createTable(sales);
+        await m.createTable(saleItems);
+        await m.createTable(saleReturns);
+        await m.createTable(saleReturnItems);
       }
     },
     beforeOpen: (details) async {

@@ -630,6 +630,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tu lista de compras está vacía. Usa «Sugerir faltantes» o agrega artículos manualmente.'**
   String get emptyShoppingListMessage;
+
+  /// No description provided for @salesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos del mostrador, servicios y devoluciones · Valores en COP'**
+  String get salesSubtitle;
+
+  /// No description provided for @actionServicesCatalog.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicios'**
+  String get actionServicesCatalog;
+
+  /// No description provided for @kpiTodaySales.
+  ///
+  /// In es, this message translates to:
+  /// **'Ventas del día'**
+  String get kpiTodaySales;
+
+  /// No description provided for @kpiCashSales.
+  ///
+  /// In es, this message translates to:
+  /// **'En efectivo'**
+  String get kpiCashSales;
+
+  /// No description provided for @kpiNequiSales.
+  ///
+  /// In es, this message translates to:
+  /// **'Por Nequi / transferencia'**
+  String get kpiNequiSales;
+
+  /// No description provided for @salesTableTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ventas del día'**
+  String get salesTableTitle;
+
+  /// No description provided for @colTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora'**
+  String get colTime;
+
+  /// No description provided for @colReceipt.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprobante'**
+  String get colReceipt;
+
+  /// No description provided for @colDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get colDescription;
+
+  /// No description provided for @colStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado'**
+  String get colStatus;
+
+  /// No description provided for @emptySalesMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay ventas detalladas registradas para esta fecha. Usa «Nueva venta» para empezar.'**
+  String get emptySalesMessage;
+
+  /// No description provided for @actionViewDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver detalle'**
+  String get actionViewDetail;
+
+  /// No description provided for @actionReturnOrExchange.
+  ///
+  /// In es, this message translates to:
+  /// **'Devolución / cambio'**
+  String get actionReturnOrExchange;
 }
 
 class _AppLocalizationsDelegate
