@@ -337,6 +337,35 @@ class SaleReturnItems extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Versioned daily sales closures reconciling declared totals vs itemized sales (RN02 / CA02).
+class DailyClosures extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessDate => text()();
+  IntColumn get versionNumber => integer().withDefault(const Constant(1))();
+  BoolColumn get isCurrent => boolean().withDefault(const Constant(true))();
+  @ReferenceName('previousClosure')
+  TextColumn get previousClosureId =>
+      text().nullable().references(DailyClosures, #id)();
+  TextColumn get reopenReason => text().nullable()();
+  TextColumn get closureStatus => text()();
+  TextColumn get declarationScope => text()();
+  IntColumn get declaredSalesCop4 => integer().withDefault(const Constant(0))();
+  IntColumn get itemizedSalesCop4 => integer().withDefault(const Constant(0))();
+  IntColumn get unitemizedSalesCop4 =>
+      integer().withDefault(const Constant(0))();
+  IntColumn get countedCashCop4 => integer().nullable()();
+  IntColumn get expectedCashCop4 => integer().nullable()();
+  IntColumn get cashDifferenceCop4 => integer().nullable()();
+  IntColumn get confirmedNequiSalesCop4 => integer().nullable()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get closedAt => text().nullable()();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Formats a [DateTime] as a local YYYY-MM-DD business date string.
 String formatIsoDate(DateTime date) {
   final y = date.year.toString().padLeft(4, '0');
@@ -365,6 +394,7 @@ String formatIsoDate(DateTime date) {
     SaleItems,
     SaleReturns,
     SaleReturnItems,
+    DailyClosures,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -381,12 +411,16 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_daily_closures_current_date '
+        'ON daily_closures(business_date) WHERE is_current = 1;',
+      );
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) {
@@ -402,6 +436,13 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(saleItems);
         await m.createTable(saleReturns);
         await m.createTable(saleReturnItems);
+      }
+      if (from < 4) {
+        await m.createTable(dailyClosures);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_daily_closures_current_date '
+          'ON daily_closures(business_date) WHERE is_current = 1;',
+        );
       }
     },
     beforeOpen: (details) async {
