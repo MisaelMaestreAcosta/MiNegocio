@@ -8,6 +8,8 @@ import 'package:mi_negocio/features/inventory/application/inventory_providers.da
 import 'package:mi_negocio/features/inventory/domain/inventory_models.dart';
 import 'package:mi_negocio/features/purchases/application/purchases_providers.dart';
 import 'package:mi_negocio/features/purchases/domain/purchase_models.dart';
+import 'package:mi_negocio/features/sales/application/sales_providers.dart';
+import 'package:mi_negocio/features/sales/domain/sale_models.dart';
 
 void main() {
   setUpAll(() async {
@@ -80,6 +82,12 @@ void main() {
           plannedShoppingListProvider.overrideWith(
             (ref) => Stream.value(const <ShoppingListEntry>[]),
           ),
+          salesForSelectedDateProvider.overrideWith(
+            (ref) => Stream.value(const <SaleSummary>[]),
+          ),
+          activeServicesProvider.overrideWith(
+            (ref) => Stream.value(const <ServiceDefinition>[]),
+          ),
         ],
         child: const MiNegocioApp(),
       ),
@@ -113,5 +121,10 @@ void main() {
     await tester.tap(find.text('Lista de compras'));
     await tester.pumpAndSettle();
     expect(find.text('Sugerir faltantes'), findsOneWidget);
+
+    await tester.tap(find.text('Ventas').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Ventas del día'), findsNWidgets(2));
+    expect(find.text('Servicios'), findsOneWidget);
   });
 }

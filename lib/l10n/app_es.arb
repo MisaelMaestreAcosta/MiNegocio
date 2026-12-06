@@ -89,5 +89,18 @@
   "colLastPurchase": "Última compra",
   "emptyPurchasesMessage": "Aún no has registrado compras. Usa «Registrar compra» para ingresar mercancía y actualizar costos.",
   "emptySuppliersMessage": "Aún no tienes proveedores registrados. Agrega tus mayoristas habituales.",
-  "emptyShoppingListMessage": "Tu lista de compras está vacía. Usa «Sugerir faltantes» o agrega artículos manualmente."
+  "emptyShoppingListMessage": "Tu lista de compras está vacía. Usa «Sugerir faltantes» o agrega artículos manualmente.",
+  "salesSubtitle": "Movimientos del mostrador, servicios y devoluciones · Valores en COP",
+  "actionServicesCatalog": "Servicios",
+  "kpiTodaySales": "Ventas del día",
+  "kpiCashSales": "En efectivo",
+  "kpiNequiSales": "Por Nequi / transferencia",
+  "salesTableTitle": "Ventas del día",
+  "colTime": "Hora",
+  "colReceipt": "Comprobante",
+  "colDescription": "Descripción",
+  "colStatus": "Estado",
+  "emptySalesMessage": "Aún no hay ventas detalladas registradas para esta fecha. Usa «Nueva venta» para empezar.",
+  "actionViewDetail": "Ver detalle",
+  "actionReturnOrExchange": "Devolución / cambio"
 }

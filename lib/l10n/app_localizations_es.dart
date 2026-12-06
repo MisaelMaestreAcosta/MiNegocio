@@ -292,4 +292,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get emptyShoppingListMessage =>
       'Tu lista de compras está vacía. Usa «Sugerir faltantes» o agrega artículos manualmente.';
+
+  @override
+  String get salesSubtitle =>
+      'Movimientos del mostrador, servicios y devoluciones · Valores en COP';
+
+  @override
+  String get actionServicesCatalog => 'Servicios';
+
+  @override
+  String get kpiTodaySales => 'Ventas del día';
+
+  @override
+  String get kpiCashSales => 'En efectivo';
+
+  @override
+  String get kpiNequiSales => 'Por Nequi / transferencia';
+
+  @override
+  String get salesTableTitle => 'Ventas del día';
+
+  @override
+  String get colTime => 'Hora';
+
+  @override
+  String get colReceipt => 'Comprobante';
+
+  @override
+  String get colDescription => 'Descripción';
+
+  @override
+  String get colStatus => 'Estado';
+
+  @override
+  String get emptySalesMessage =>
+      'Aún no hay ventas detalladas registradas para esta fecha. Usa «Nueva venta» para empezar.';
+
+  @override
+  String get actionViewDetail => 'Ver detalle';
+
+  @override
+  String get actionReturnOrExchange => 'Devolución / cambio';
 }
