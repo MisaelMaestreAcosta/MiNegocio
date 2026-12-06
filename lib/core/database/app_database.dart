@@ -83,8 +83,92 @@ class ProductPresentations extends Table {
   ];
 }
 
+/// Historical unit costs recorded across opening imports, purchases, or manual edits.
+class ProductCostHistories extends Table {
+  TextColumn get id => text()();
+  TextColumn get productId => text().references(Products, #id)();
+  IntColumn get unitCostCop4 => integer()();
+  IntColumn get previousUnitCostCop4 => integer().nullable()();
+  TextColumn get sourceType => text()();
+  TextColumn get sourceRefId => text().nullable()();
+  TextColumn get effectiveDate => text()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Idempotent log of Excel inventory imports (CA04).
+class InventoryImports extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get importType => text()();
+  TextColumn get sourceFilename => text()();
+  TextColumn get countDate => text()();
+  IntColumn get totalRows => integer()();
+  IntColumn get importedRows => integer()();
+  IntColumn get skippedRows => integer()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Immutable stock movement ledger (kardex) for full inventory traceability (RN04).
+class InventoryMovements extends Table {
+  TextColumn get id => text()();
+  TextColumn get productId => text().references(Products, #id)();
+  TextColumn get movementDate => text()();
+  TextColumn get movementType => text()();
+  IntColumn get quantityDeltaMilli => integer()();
+  IntColumn get unitCostCop4 => integer().nullable()();
+  TextColumn get referenceType => text().nullable()();
+  TextColumn get referenceId => text().nullable()();
+  TextColumn get reason => text().nullable()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Physical inventory counts and discrepancy reconciliation records.
+class PhysicalCounts extends Table {
+  TextColumn get id => text()();
+  TextColumn get productId => text().references(Products, #id)();
+  TextColumn get countDate => text()();
+  IntColumn get expectedStockMilli => integer()();
+  IntColumn get countedStockMilli => integer()();
+  IntColumn get differenceMilli => integer()();
+  TextColumn get resolutionStatus => text()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get adjustmentMovementId =>
+      text().nullable().references(InventoryMovements, #id)();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Formats a [DateTime] as a local YYYY-MM-DD business date string.
+String formatIsoDate(DateTime date) {
+  final y = date.year.toString().padLeft(4, '0');
+  final m = date.month.toString().padLeft(2, '0');
+  final d = date.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
 @DriftDatabase(
-  tables: [BusinessProfiles, Categories, Products, ProductPresentations],
+  tables: [
+    BusinessProfiles,
+    Categories,
+    Products,
+    ProductPresentations,
+    ProductCostHistories,
+    InventoryImports,
+    InventoryMovements,
+    PhysicalCounts,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);

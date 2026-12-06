@@ -228,6 +228,246 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Módulo preparado para implementación incremental.'**
   String get moduleInProgressMessage;
+
+  /// No description provided for @quickLookupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta rápida de precios y ganancia'**
+  String get quickLookupTitle;
+
+  /// No description provided for @quickLookupSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca un producto para ver si deja ganancia o pérdida antes de venderlo.'**
+  String get quickLookupSubtitle;
+
+  /// No description provided for @quickLookupHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar producto o categoría...'**
+  String get quickLookupHint;
+
+  /// No description provided for @quickLookupEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay productos registrados. Agrega o importa tu inventario para consultar márgenes.'**
+  String get quickLookupEmpty;
+
+  /// No description provided for @inventorySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Catálogo, existencias actuales y rentabilidad por producto · Valores en COP'**
+  String get inventorySubtitle;
+
+  /// No description provided for @kpiRegisteredProducts.
+  ///
+  /// In es, this message translates to:
+  /// **'Productos registrados'**
+  String get kpiRegisteredProducts;
+
+  /// No description provided for @kpiAvailableUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades disponibles'**
+  String get kpiAvailableUnits;
+
+  /// No description provided for @kpiBelowMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'Por debajo del mínimo'**
+  String get kpiBelowMinimum;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Productos de la papelería'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta existencias, costo unitario, ganancia por unidad y margen proyectado.'**
+  String get catalogSubtitle;
+
+  /// No description provided for @searchProductsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre, variante o categoría...'**
+  String get searchProductsHint;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get filterAll;
+
+  /// No description provided for @filterLowStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Por reponer'**
+  String get filterLowStock;
+
+  /// No description provided for @filterPendingCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo pendiente'**
+  String get filterPendingCost;
+
+  /// No description provided for @filterLossMargin.
+  ///
+  /// In es, this message translates to:
+  /// **'Con pérdida'**
+  String get filterLossMargin;
+
+  /// No description provided for @actionExcelTemplate.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantilla Excel'**
+  String get actionExcelTemplate;
+
+  /// No description provided for @actionImportExcel.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar Excel'**
+  String get actionImportExcel;
+
+  /// No description provided for @actionPriceSimulator.
+  ///
+  /// In es, this message translates to:
+  /// **'Simular precio'**
+  String get actionPriceSimulator;
+
+  /// No description provided for @actionNewProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo producto'**
+  String get actionNewProduct;
+
+  /// No description provided for @colProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Producto'**
+  String get colProduct;
+
+  /// No description provided for @colCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get colCategory;
+
+  /// No description provided for @colStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Existencias'**
+  String get colStock;
+
+  /// No description provided for @colMinStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínimo'**
+  String get colMinStock;
+
+  /// No description provided for @colCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo'**
+  String get colCost;
+
+  /// No description provided for @colSalePrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio de venta'**
+  String get colSalePrice;
+
+  /// No description provided for @colUnitProfit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganancia / u'**
+  String get colUnitProfit;
+
+  /// No description provided for @colMargin.
+  ///
+  /// In es, this message translates to:
+  /// **'Margen %'**
+  String get colMargin;
+
+  /// No description provided for @colActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Acciones'**
+  String get colActions;
+
+  /// No description provided for @pendingCostLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo pendiente'**
+  String get pendingCostLabel;
+
+  /// No description provided for @lossBadgeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Pérdida'**
+  String get lossBadgeLabel;
+
+  /// No description provided for @restockBadgeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Reponer'**
+  String get restockBadgeLabel;
+
+  /// No description provided for @emptyCatalogMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay productos que coincidan con el filtro actual.'**
+  String get emptyCatalogMessage;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar producto'**
+  String get actionEdit;
+
+  /// No description provided for @actionAdjustStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar existencias'**
+  String get actionAdjustStock;
+
+  /// No description provided for @actionManagePresentations.
+  ///
+  /// In es, this message translates to:
+  /// **'Presentaciones'**
+  String get actionManagePresentations;
+
+  /// No description provided for @actionDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar'**
+  String get actionDeactivate;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancelAction;
+
+  /// No description provided for @saveAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get saveAction;
+
+  /// No description provided for @closeAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get closeAction;
+
+  /// No description provided for @confirmAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar'**
+  String get confirmAction;
 }
 
 class _AppLocalizationsDelegate
