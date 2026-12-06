@@ -333,4 +333,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get actionReturnOrExchange => 'Devolución / cambio';
+
+  @override
+  String get actionCloseDay => 'Cerrar el día';
+
+  @override
+  String get actionReopenClosure => 'Corregir cierre';
+
+  @override
+  String get closureCardTitle => 'Conciliación del día';
+
+  @override
+  String get closureStatusNoInfo => 'Sin información';
+
+  @override
+  String get closureStatusOpen => 'Jornada abierta';
+
+  @override
+  String get closureStatusPartial => 'Cierre parcial';
+
+  @override
+  String get closureStatusComplete => 'Día completo';
+
+  @override
+  String get closureStatusZeroConfirmed => 'Cero ventas confirmadas';
+
+  @override
+  String get closureStatusDiscrepancy => 'Discrepancia por revisar';
 }

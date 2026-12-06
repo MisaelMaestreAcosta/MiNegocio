@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mi_negocio/core/theme/app_theme.dart';
+import 'package:mi_negocio/features/daily_closure/application/daily_closure_providers.dart';
+import 'package:mi_negocio/features/daily_closure/presentation/daily_closure_banner.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/presentation/price_simulator_dialog.dart';
 import 'package:mi_negocio/l10n/app_localizations.dart';
@@ -30,6 +32,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     final isDark = theme.brightness == Brightness.dark;
     final lowStockCount = ref.watch(lowStockCountProvider).valueOrNull ?? 0;
     final quickProductsAsync = ref.watch(homeQuickLookupProductsProvider);
+    final todayClosure = ref.watch(todayReconciliationProvider).valueOrNull;
 
     final lowStockLabel = lowStockCount == 1
         ? '1 producto'
@@ -107,6 +110,10 @@ class _HomePageState extends ConsumerState<HomePage> {
             },
           ),
           const SizedBox(height: 22),
+          if (todayClosure != null) ...[
+            DailyClosureBanner(reconciliation: todayClosure),
+            const SizedBox(height: 22),
+          ],
 
           // Instant counter profitability lookup card (prioridad #1 P136 / CA01)
           Card(

@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mi_negocio/core/money/money.dart';
 import 'package:mi_negocio/core/quantity/quantity.dart';
 import 'package:mi_negocio/core/theme/app_theme.dart';
+import 'package:mi_negocio/features/daily_closure/application/daily_closure_providers.dart';
+import 'package:mi_negocio/features/daily_closure/presentation/daily_closure_banner.dart';
+import 'package:mi_negocio/features/daily_closure/presentation/daily_closure_dialog.dart';
 import 'package:mi_negocio/features/sales/application/sales_providers.dart';
 import 'package:mi_negocio/features/sales/domain/sale_models.dart';
 import 'package:mi_negocio/features/sales/presentation/new_sale_dialog.dart';
@@ -114,6 +117,10 @@ class SalesPage extends ConsumerWidget {
     final isDark = theme.brightness == Brightness.dark;
     final selectedDate = ref.watch(selectedSalesDateProvider);
     final salesAsync = ref.watch(salesForSelectedDateProvider);
+    final reconciliationAsync = ref.watch(
+      dailyReconciliationProvider(selectedDate),
+    );
+    final reconciliation = reconciliationAsync.valueOrNull;
 
     final sales = salesAsync.valueOrNull ?? const <SaleSummary>[];
     final totalNetCop4 = sales.fold<int>(
@@ -164,6 +171,25 @@ class SalesPage extends ConsumerWidget {
                 spacing: 10,
                 runSpacing: 8,
                 children: [
+                  OutlinedButton.icon(
+                    onPressed: reconciliation == null
+                        ? null
+                        : () {
+                            showDialog<bool>(
+                              context: context,
+                              builder: (_) => DailyClosureDialog(
+                                businessDate: selectedDate,
+                                initialReconciliation: reconciliation,
+                              ),
+                            );
+                          },
+                    icon: const Icon(Icons.task_alt_outlined, size: 18),
+                    label: Text(
+                      reconciliation?.currentClosure == null
+                          ? l10n.actionCloseDay
+                          : l10n.actionReopenClosure,
+                    ),
+                  ),
                   OutlinedButton.icon(
                     onPressed: () {
                       showDialog<void>(
@@ -226,6 +252,10 @@ class SalesPage extends ConsumerWidget {
               );
             },
           ),
+          if (reconciliation != null) ...[
+            const SizedBox(height: 18),
+            DailyClosureBanner(reconciliation: reconciliation),
+          ],
           const SizedBox(height: 22),
 
           Card(

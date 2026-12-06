@@ -102,5 +102,14 @@
   "colStatus": "Estado",
   "emptySalesMessage": "Aún no hay ventas detalladas registradas para esta fecha. Usa «Nueva venta» para empezar.",
   "actionViewDetail": "Ver detalle",
-  "actionReturnOrExchange": "Devolución / cambio"
+  "actionReturnOrExchange": "Devolución / cambio",
+  "actionCloseDay": "Cerrar el día",
+  "actionReopenClosure": "Corregir cierre",
+  "closureCardTitle": "Conciliación del día",
+  "closureStatusNoInfo": "Sin información",
+  "closureStatusOpen": "Jornada abierta",
+  "closureStatusPartial": "Cierre parcial",
+  "closureStatusComplete": "Día completo",
+  "closureStatusZeroConfirmed": "Cero ventas confirmadas",
+  "closureStatusDiscrepancy": "Discrepancia por revisar"
 }

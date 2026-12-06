@@ -11793,6 +11793,1138 @@ class SaleReturnItemsCompanion extends UpdateCompanion<SaleReturnItem> {
   }
 }
 
+class $DailyClosuresTable extends DailyClosures
+    with TableInfo<$DailyClosuresTable, DailyClosure> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyClosuresTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessDateMeta = const VerificationMeta(
+    'businessDate',
+  );
+  @override
+  late final GeneratedColumn<String> businessDate = GeneratedColumn<String>(
+    'business_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionNumberMeta = const VerificationMeta(
+    'versionNumber',
+  );
+  @override
+  late final GeneratedColumn<int> versionNumber = GeneratedColumn<int>(
+    'version_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _isCurrentMeta = const VerificationMeta(
+    'isCurrent',
+  );
+  @override
+  late final GeneratedColumn<bool> isCurrent = GeneratedColumn<bool>(
+    'is_current',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_current" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _previousClosureIdMeta = const VerificationMeta(
+    'previousClosureId',
+  );
+  @override
+  late final GeneratedColumn<String> previousClosureId =
+      GeneratedColumn<String>(
+        'previous_closure_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES daily_closures (id)',
+        ),
+      );
+  static const VerificationMeta _reopenReasonMeta = const VerificationMeta(
+    'reopenReason',
+  );
+  @override
+  late final GeneratedColumn<String> reopenReason = GeneratedColumn<String>(
+    'reopen_reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _closureStatusMeta = const VerificationMeta(
+    'closureStatus',
+  );
+  @override
+  late final GeneratedColumn<String> closureStatus = GeneratedColumn<String>(
+    'closure_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _declarationScopeMeta = const VerificationMeta(
+    'declarationScope',
+  );
+  @override
+  late final GeneratedColumn<String> declarationScope = GeneratedColumn<String>(
+    'declaration_scope',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _declaredSalesCop4Meta = const VerificationMeta(
+    'declaredSalesCop4',
+  );
+  @override
+  late final GeneratedColumn<int> declaredSalesCop4 = GeneratedColumn<int>(
+    'declared_sales_cop4',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _itemizedSalesCop4Meta = const VerificationMeta(
+    'itemizedSalesCop4',
+  );
+  @override
+  late final GeneratedColumn<int> itemizedSalesCop4 = GeneratedColumn<int>(
+    'itemized_sales_cop4',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _unitemizedSalesCop4Meta =
+      const VerificationMeta('unitemizedSalesCop4');
+  @override
+  late final GeneratedColumn<int> unitemizedSalesCop4 = GeneratedColumn<int>(
+    'unitemized_sales_cop4',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _countedCashCop4Meta = const VerificationMeta(
+    'countedCashCop4',
+  );
+  @override
+  late final GeneratedColumn<int> countedCashCop4 = GeneratedColumn<int>(
+    'counted_cash_cop4',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _expectedCashCop4Meta = const VerificationMeta(
+    'expectedCashCop4',
+  );
+  @override
+  late final GeneratedColumn<int> expectedCashCop4 = GeneratedColumn<int>(
+    'expected_cash_cop4',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cashDifferenceCop4Meta =
+      const VerificationMeta('cashDifferenceCop4');
+  @override
+  late final GeneratedColumn<int> cashDifferenceCop4 = GeneratedColumn<int>(
+    'cash_difference_cop4',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _confirmedNequiSalesCop4Meta =
+      const VerificationMeta('confirmedNequiSalesCop4');
+  @override
+  late final GeneratedColumn<int> confirmedNequiSalesCop4 =
+      GeneratedColumn<int>(
+        'confirmed_nequi_sales_cop4',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _closedAtMeta = const VerificationMeta(
+    'closedAt',
+  );
+  @override
+  late final GeneratedColumn<String> closedAt = GeneratedColumn<String>(
+    'closed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessDate,
+    versionNumber,
+    isCurrent,
+    previousClosureId,
+    reopenReason,
+    closureStatus,
+    declarationScope,
+    declaredSalesCop4,
+    itemizedSalesCop4,
+    unitemizedSalesCop4,
+    countedCashCop4,
+    expectedCashCop4,
+    cashDifferenceCop4,
+    confirmedNequiSalesCop4,
+    notes,
+    closedAt,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_closures';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyClosure> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_date')) {
+      context.handle(
+        _businessDateMeta,
+        businessDate.isAcceptableOrUnknown(
+          data['business_date']!,
+          _businessDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_businessDateMeta);
+    }
+    if (data.containsKey('version_number')) {
+      context.handle(
+        _versionNumberMeta,
+        versionNumber.isAcceptableOrUnknown(
+          data['version_number']!,
+          _versionNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_current')) {
+      context.handle(
+        _isCurrentMeta,
+        isCurrent.isAcceptableOrUnknown(data['is_current']!, _isCurrentMeta),
+      );
+    }
+    if (data.containsKey('previous_closure_id')) {
+      context.handle(
+        _previousClosureIdMeta,
+        previousClosureId.isAcceptableOrUnknown(
+          data['previous_closure_id']!,
+          _previousClosureIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reopen_reason')) {
+      context.handle(
+        _reopenReasonMeta,
+        reopenReason.isAcceptableOrUnknown(
+          data['reopen_reason']!,
+          _reopenReasonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('closure_status')) {
+      context.handle(
+        _closureStatusMeta,
+        closureStatus.isAcceptableOrUnknown(
+          data['closure_status']!,
+          _closureStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_closureStatusMeta);
+    }
+    if (data.containsKey('declaration_scope')) {
+      context.handle(
+        _declarationScopeMeta,
+        declarationScope.isAcceptableOrUnknown(
+          data['declaration_scope']!,
+          _declarationScopeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_declarationScopeMeta);
+    }
+    if (data.containsKey('declared_sales_cop4')) {
+      context.handle(
+        _declaredSalesCop4Meta,
+        declaredSalesCop4.isAcceptableOrUnknown(
+          data['declared_sales_cop4']!,
+          _declaredSalesCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('itemized_sales_cop4')) {
+      context.handle(
+        _itemizedSalesCop4Meta,
+        itemizedSalesCop4.isAcceptableOrUnknown(
+          data['itemized_sales_cop4']!,
+          _itemizedSalesCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('unitemized_sales_cop4')) {
+      context.handle(
+        _unitemizedSalesCop4Meta,
+        unitemizedSalesCop4.isAcceptableOrUnknown(
+          data['unitemized_sales_cop4']!,
+          _unitemizedSalesCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('counted_cash_cop4')) {
+      context.handle(
+        _countedCashCop4Meta,
+        countedCashCop4.isAcceptableOrUnknown(
+          data['counted_cash_cop4']!,
+          _countedCashCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('expected_cash_cop4')) {
+      context.handle(
+        _expectedCashCop4Meta,
+        expectedCashCop4.isAcceptableOrUnknown(
+          data['expected_cash_cop4']!,
+          _expectedCashCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('cash_difference_cop4')) {
+      context.handle(
+        _cashDifferenceCop4Meta,
+        cashDifferenceCop4.isAcceptableOrUnknown(
+          data['cash_difference_cop4']!,
+          _cashDifferenceCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('confirmed_nequi_sales_cop4')) {
+      context.handle(
+        _confirmedNequiSalesCop4Meta,
+        confirmedNequiSalesCop4.isAcceptableOrUnknown(
+          data['confirmed_nequi_sales_cop4']!,
+          _confirmedNequiSalesCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('closed_at')) {
+      context.handle(
+        _closedAtMeta,
+        closedAt.isAcceptableOrUnknown(data['closed_at']!, _closedAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DailyClosure map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyClosure(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_date'],
+      )!,
+      versionNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version_number'],
+      )!,
+      isCurrent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_current'],
+      )!,
+      previousClosureId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}previous_closure_id'],
+      ),
+      reopenReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reopen_reason'],
+      ),
+      closureStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}closure_status'],
+      )!,
+      declarationScope: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}declaration_scope'],
+      )!,
+      declaredSalesCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}declared_sales_cop4'],
+      )!,
+      itemizedSalesCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}itemized_sales_cop4'],
+      )!,
+      unitemizedSalesCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unitemized_sales_cop4'],
+      )!,
+      countedCashCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}counted_cash_cop4'],
+      ),
+      expectedCashCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}expected_cash_cop4'],
+      ),
+      cashDifferenceCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cash_difference_cop4'],
+      ),
+      confirmedNequiSalesCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}confirmed_nequi_sales_cop4'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      closedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}closed_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyClosuresTable createAlias(String alias) {
+    return $DailyClosuresTable(attachedDatabase, alias);
+  }
+}
+
+class DailyClosure extends DataClass implements Insertable<DailyClosure> {
+  final String id;
+  final String businessDate;
+  final int versionNumber;
+  final bool isCurrent;
+  final String? previousClosureId;
+  final String? reopenReason;
+  final String closureStatus;
+  final String declarationScope;
+  final int declaredSalesCop4;
+  final int itemizedSalesCop4;
+  final int unitemizedSalesCop4;
+  final int? countedCashCop4;
+  final int? expectedCashCop4;
+  final int? cashDifferenceCop4;
+  final int? confirmedNequiSalesCop4;
+  final String? notes;
+  final String? closedAt;
+  final String createdAt;
+  final String updatedAt;
+  const DailyClosure({
+    required this.id,
+    required this.businessDate,
+    required this.versionNumber,
+    required this.isCurrent,
+    this.previousClosureId,
+    this.reopenReason,
+    required this.closureStatus,
+    required this.declarationScope,
+    required this.declaredSalesCop4,
+    required this.itemizedSalesCop4,
+    required this.unitemizedSalesCop4,
+    this.countedCashCop4,
+    this.expectedCashCop4,
+    this.cashDifferenceCop4,
+    this.confirmedNequiSalesCop4,
+    this.notes,
+    this.closedAt,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_date'] = Variable<String>(businessDate);
+    map['version_number'] = Variable<int>(versionNumber);
+    map['is_current'] = Variable<bool>(isCurrent);
+    if (!nullToAbsent || previousClosureId != null) {
+      map['previous_closure_id'] = Variable<String>(previousClosureId);
+    }
+    if (!nullToAbsent || reopenReason != null) {
+      map['reopen_reason'] = Variable<String>(reopenReason);
+    }
+    map['closure_status'] = Variable<String>(closureStatus);
+    map['declaration_scope'] = Variable<String>(declarationScope);
+    map['declared_sales_cop4'] = Variable<int>(declaredSalesCop4);
+    map['itemized_sales_cop4'] = Variable<int>(itemizedSalesCop4);
+    map['unitemized_sales_cop4'] = Variable<int>(unitemizedSalesCop4);
+    if (!nullToAbsent || countedCashCop4 != null) {
+      map['counted_cash_cop4'] = Variable<int>(countedCashCop4);
+    }
+    if (!nullToAbsent || expectedCashCop4 != null) {
+      map['expected_cash_cop4'] = Variable<int>(expectedCashCop4);
+    }
+    if (!nullToAbsent || cashDifferenceCop4 != null) {
+      map['cash_difference_cop4'] = Variable<int>(cashDifferenceCop4);
+    }
+    if (!nullToAbsent || confirmedNequiSalesCop4 != null) {
+      map['confirmed_nequi_sales_cop4'] = Variable<int>(
+        confirmedNequiSalesCop4,
+      );
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || closedAt != null) {
+      map['closed_at'] = Variable<String>(closedAt);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  DailyClosuresCompanion toCompanion(bool nullToAbsent) {
+    return DailyClosuresCompanion(
+      id: Value(id),
+      businessDate: Value(businessDate),
+      versionNumber: Value(versionNumber),
+      isCurrent: Value(isCurrent),
+      previousClosureId: previousClosureId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousClosureId),
+      reopenReason: reopenReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reopenReason),
+      closureStatus: Value(closureStatus),
+      declarationScope: Value(declarationScope),
+      declaredSalesCop4: Value(declaredSalesCop4),
+      itemizedSalesCop4: Value(itemizedSalesCop4),
+      unitemizedSalesCop4: Value(unitemizedSalesCop4),
+      countedCashCop4: countedCashCop4 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(countedCashCop4),
+      expectedCashCop4: expectedCashCop4 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expectedCashCop4),
+      cashDifferenceCop4: cashDifferenceCop4 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cashDifferenceCop4),
+      confirmedNequiSalesCop4: confirmedNequiSalesCop4 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(confirmedNequiSalesCop4),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      closedAt: closedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(closedAt),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DailyClosure.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyClosure(
+      id: serializer.fromJson<String>(json['id']),
+      businessDate: serializer.fromJson<String>(json['businessDate']),
+      versionNumber: serializer.fromJson<int>(json['versionNumber']),
+      isCurrent: serializer.fromJson<bool>(json['isCurrent']),
+      previousClosureId: serializer.fromJson<String?>(
+        json['previousClosureId'],
+      ),
+      reopenReason: serializer.fromJson<String?>(json['reopenReason']),
+      closureStatus: serializer.fromJson<String>(json['closureStatus']),
+      declarationScope: serializer.fromJson<String>(json['declarationScope']),
+      declaredSalesCop4: serializer.fromJson<int>(json['declaredSalesCop4']),
+      itemizedSalesCop4: serializer.fromJson<int>(json['itemizedSalesCop4']),
+      unitemizedSalesCop4: serializer.fromJson<int>(
+        json['unitemizedSalesCop4'],
+      ),
+      countedCashCop4: serializer.fromJson<int?>(json['countedCashCop4']),
+      expectedCashCop4: serializer.fromJson<int?>(json['expectedCashCop4']),
+      cashDifferenceCop4: serializer.fromJson<int?>(json['cashDifferenceCop4']),
+      confirmedNequiSalesCop4: serializer.fromJson<int?>(
+        json['confirmedNequiSalesCop4'],
+      ),
+      notes: serializer.fromJson<String?>(json['notes']),
+      closedAt: serializer.fromJson<String?>(json['closedAt']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessDate': serializer.toJson<String>(businessDate),
+      'versionNumber': serializer.toJson<int>(versionNumber),
+      'isCurrent': serializer.toJson<bool>(isCurrent),
+      'previousClosureId': serializer.toJson<String?>(previousClosureId),
+      'reopenReason': serializer.toJson<String?>(reopenReason),
+      'closureStatus': serializer.toJson<String>(closureStatus),
+      'declarationScope': serializer.toJson<String>(declarationScope),
+      'declaredSalesCop4': serializer.toJson<int>(declaredSalesCop4),
+      'itemizedSalesCop4': serializer.toJson<int>(itemizedSalesCop4),
+      'unitemizedSalesCop4': serializer.toJson<int>(unitemizedSalesCop4),
+      'countedCashCop4': serializer.toJson<int?>(countedCashCop4),
+      'expectedCashCop4': serializer.toJson<int?>(expectedCashCop4),
+      'cashDifferenceCop4': serializer.toJson<int?>(cashDifferenceCop4),
+      'confirmedNequiSalesCop4': serializer.toJson<int?>(
+        confirmedNequiSalesCop4,
+      ),
+      'notes': serializer.toJson<String?>(notes),
+      'closedAt': serializer.toJson<String?>(closedAt),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  DailyClosure copyWith({
+    String? id,
+    String? businessDate,
+    int? versionNumber,
+    bool? isCurrent,
+    Value<String?> previousClosureId = const Value.absent(),
+    Value<String?> reopenReason = const Value.absent(),
+    String? closureStatus,
+    String? declarationScope,
+    int? declaredSalesCop4,
+    int? itemizedSalesCop4,
+    int? unitemizedSalesCop4,
+    Value<int?> countedCashCop4 = const Value.absent(),
+    Value<int?> expectedCashCop4 = const Value.absent(),
+    Value<int?> cashDifferenceCop4 = const Value.absent(),
+    Value<int?> confirmedNequiSalesCop4 = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    Value<String?> closedAt = const Value.absent(),
+    String? createdAt,
+    String? updatedAt,
+  }) => DailyClosure(
+    id: id ?? this.id,
+    businessDate: businessDate ?? this.businessDate,
+    versionNumber: versionNumber ?? this.versionNumber,
+    isCurrent: isCurrent ?? this.isCurrent,
+    previousClosureId: previousClosureId.present
+        ? previousClosureId.value
+        : this.previousClosureId,
+    reopenReason: reopenReason.present ? reopenReason.value : this.reopenReason,
+    closureStatus: closureStatus ?? this.closureStatus,
+    declarationScope: declarationScope ?? this.declarationScope,
+    declaredSalesCop4: declaredSalesCop4 ?? this.declaredSalesCop4,
+    itemizedSalesCop4: itemizedSalesCop4 ?? this.itemizedSalesCop4,
+    unitemizedSalesCop4: unitemizedSalesCop4 ?? this.unitemizedSalesCop4,
+    countedCashCop4: countedCashCop4.present
+        ? countedCashCop4.value
+        : this.countedCashCop4,
+    expectedCashCop4: expectedCashCop4.present
+        ? expectedCashCop4.value
+        : this.expectedCashCop4,
+    cashDifferenceCop4: cashDifferenceCop4.present
+        ? cashDifferenceCop4.value
+        : this.cashDifferenceCop4,
+    confirmedNequiSalesCop4: confirmedNequiSalesCop4.present
+        ? confirmedNequiSalesCop4.value
+        : this.confirmedNequiSalesCop4,
+    notes: notes.present ? notes.value : this.notes,
+    closedAt: closedAt.present ? closedAt.value : this.closedAt,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DailyClosure copyWithCompanion(DailyClosuresCompanion data) {
+    return DailyClosure(
+      id: data.id.present ? data.id.value : this.id,
+      businessDate: data.businessDate.present
+          ? data.businessDate.value
+          : this.businessDate,
+      versionNumber: data.versionNumber.present
+          ? data.versionNumber.value
+          : this.versionNumber,
+      isCurrent: data.isCurrent.present ? data.isCurrent.value : this.isCurrent,
+      previousClosureId: data.previousClosureId.present
+          ? data.previousClosureId.value
+          : this.previousClosureId,
+      reopenReason: data.reopenReason.present
+          ? data.reopenReason.value
+          : this.reopenReason,
+      closureStatus: data.closureStatus.present
+          ? data.closureStatus.value
+          : this.closureStatus,
+      declarationScope: data.declarationScope.present
+          ? data.declarationScope.value
+          : this.declarationScope,
+      declaredSalesCop4: data.declaredSalesCop4.present
+          ? data.declaredSalesCop4.value
+          : this.declaredSalesCop4,
+      itemizedSalesCop4: data.itemizedSalesCop4.present
+          ? data.itemizedSalesCop4.value
+          : this.itemizedSalesCop4,
+      unitemizedSalesCop4: data.unitemizedSalesCop4.present
+          ? data.unitemizedSalesCop4.value
+          : this.unitemizedSalesCop4,
+      countedCashCop4: data.countedCashCop4.present
+          ? data.countedCashCop4.value
+          : this.countedCashCop4,
+      expectedCashCop4: data.expectedCashCop4.present
+          ? data.expectedCashCop4.value
+          : this.expectedCashCop4,
+      cashDifferenceCop4: data.cashDifferenceCop4.present
+          ? data.cashDifferenceCop4.value
+          : this.cashDifferenceCop4,
+      confirmedNequiSalesCop4: data.confirmedNequiSalesCop4.present
+          ? data.confirmedNequiSalesCop4.value
+          : this.confirmedNequiSalesCop4,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      closedAt: data.closedAt.present ? data.closedAt.value : this.closedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyClosure(')
+          ..write('id: $id, ')
+          ..write('businessDate: $businessDate, ')
+          ..write('versionNumber: $versionNumber, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('previousClosureId: $previousClosureId, ')
+          ..write('reopenReason: $reopenReason, ')
+          ..write('closureStatus: $closureStatus, ')
+          ..write('declarationScope: $declarationScope, ')
+          ..write('declaredSalesCop4: $declaredSalesCop4, ')
+          ..write('itemizedSalesCop4: $itemizedSalesCop4, ')
+          ..write('unitemizedSalesCop4: $unitemizedSalesCop4, ')
+          ..write('countedCashCop4: $countedCashCop4, ')
+          ..write('expectedCashCop4: $expectedCashCop4, ')
+          ..write('cashDifferenceCop4: $cashDifferenceCop4, ')
+          ..write('confirmedNequiSalesCop4: $confirmedNequiSalesCop4, ')
+          ..write('notes: $notes, ')
+          ..write('closedAt: $closedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessDate,
+    versionNumber,
+    isCurrent,
+    previousClosureId,
+    reopenReason,
+    closureStatus,
+    declarationScope,
+    declaredSalesCop4,
+    itemizedSalesCop4,
+    unitemizedSalesCop4,
+    countedCashCop4,
+    expectedCashCop4,
+    cashDifferenceCop4,
+    confirmedNequiSalesCop4,
+    notes,
+    closedAt,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyClosure &&
+          other.id == this.id &&
+          other.businessDate == this.businessDate &&
+          other.versionNumber == this.versionNumber &&
+          other.isCurrent == this.isCurrent &&
+          other.previousClosureId == this.previousClosureId &&
+          other.reopenReason == this.reopenReason &&
+          other.closureStatus == this.closureStatus &&
+          other.declarationScope == this.declarationScope &&
+          other.declaredSalesCop4 == this.declaredSalesCop4 &&
+          other.itemizedSalesCop4 == this.itemizedSalesCop4 &&
+          other.unitemizedSalesCop4 == this.unitemizedSalesCop4 &&
+          other.countedCashCop4 == this.countedCashCop4 &&
+          other.expectedCashCop4 == this.expectedCashCop4 &&
+          other.cashDifferenceCop4 == this.cashDifferenceCop4 &&
+          other.confirmedNequiSalesCop4 == this.confirmedNequiSalesCop4 &&
+          other.notes == this.notes &&
+          other.closedAt == this.closedAt &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DailyClosuresCompanion extends UpdateCompanion<DailyClosure> {
+  final Value<String> id;
+  final Value<String> businessDate;
+  final Value<int> versionNumber;
+  final Value<bool> isCurrent;
+  final Value<String?> previousClosureId;
+  final Value<String?> reopenReason;
+  final Value<String> closureStatus;
+  final Value<String> declarationScope;
+  final Value<int> declaredSalesCop4;
+  final Value<int> itemizedSalesCop4;
+  final Value<int> unitemizedSalesCop4;
+  final Value<int?> countedCashCop4;
+  final Value<int?> expectedCashCop4;
+  final Value<int?> cashDifferenceCop4;
+  final Value<int?> confirmedNequiSalesCop4;
+  final Value<String?> notes;
+  final Value<String?> closedAt;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const DailyClosuresCompanion({
+    this.id = const Value.absent(),
+    this.businessDate = const Value.absent(),
+    this.versionNumber = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    this.previousClosureId = const Value.absent(),
+    this.reopenReason = const Value.absent(),
+    this.closureStatus = const Value.absent(),
+    this.declarationScope = const Value.absent(),
+    this.declaredSalesCop4 = const Value.absent(),
+    this.itemizedSalesCop4 = const Value.absent(),
+    this.unitemizedSalesCop4 = const Value.absent(),
+    this.countedCashCop4 = const Value.absent(),
+    this.expectedCashCop4 = const Value.absent(),
+    this.cashDifferenceCop4 = const Value.absent(),
+    this.confirmedNequiSalesCop4 = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.closedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyClosuresCompanion.insert({
+    required String id,
+    required String businessDate,
+    this.versionNumber = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    this.previousClosureId = const Value.absent(),
+    this.reopenReason = const Value.absent(),
+    required String closureStatus,
+    required String declarationScope,
+    this.declaredSalesCop4 = const Value.absent(),
+    this.itemizedSalesCop4 = const Value.absent(),
+    this.unitemizedSalesCop4 = const Value.absent(),
+    this.countedCashCop4 = const Value.absent(),
+    this.expectedCashCop4 = const Value.absent(),
+    this.cashDifferenceCop4 = const Value.absent(),
+    this.confirmedNequiSalesCop4 = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.closedAt = const Value.absent(),
+    required String createdAt,
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessDate = Value(businessDate),
+       closureStatus = Value(closureStatus),
+       declarationScope = Value(declarationScope),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<DailyClosure> custom({
+    Expression<String>? id,
+    Expression<String>? businessDate,
+    Expression<int>? versionNumber,
+    Expression<bool>? isCurrent,
+    Expression<String>? previousClosureId,
+    Expression<String>? reopenReason,
+    Expression<String>? closureStatus,
+    Expression<String>? declarationScope,
+    Expression<int>? declaredSalesCop4,
+    Expression<int>? itemizedSalesCop4,
+    Expression<int>? unitemizedSalesCop4,
+    Expression<int>? countedCashCop4,
+    Expression<int>? expectedCashCop4,
+    Expression<int>? cashDifferenceCop4,
+    Expression<int>? confirmedNequiSalesCop4,
+    Expression<String>? notes,
+    Expression<String>? closedAt,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessDate != null) 'business_date': businessDate,
+      if (versionNumber != null) 'version_number': versionNumber,
+      if (isCurrent != null) 'is_current': isCurrent,
+      if (previousClosureId != null) 'previous_closure_id': previousClosureId,
+      if (reopenReason != null) 'reopen_reason': reopenReason,
+      if (closureStatus != null) 'closure_status': closureStatus,
+      if (declarationScope != null) 'declaration_scope': declarationScope,
+      if (declaredSalesCop4 != null) 'declared_sales_cop4': declaredSalesCop4,
+      if (itemizedSalesCop4 != null) 'itemized_sales_cop4': itemizedSalesCop4,
+      if (unitemizedSalesCop4 != null)
+        'unitemized_sales_cop4': unitemizedSalesCop4,
+      if (countedCashCop4 != null) 'counted_cash_cop4': countedCashCop4,
+      if (expectedCashCop4 != null) 'expected_cash_cop4': expectedCashCop4,
+      if (cashDifferenceCop4 != null)
+        'cash_difference_cop4': cashDifferenceCop4,
+      if (confirmedNequiSalesCop4 != null)
+        'confirmed_nequi_sales_cop4': confirmedNequiSalesCop4,
+      if (notes != null) 'notes': notes,
+      if (closedAt != null) 'closed_at': closedAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyClosuresCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessDate,
+    Value<int>? versionNumber,
+    Value<bool>? isCurrent,
+    Value<String?>? previousClosureId,
+    Value<String?>? reopenReason,
+    Value<String>? closureStatus,
+    Value<String>? declarationScope,
+    Value<int>? declaredSalesCop4,
+    Value<int>? itemizedSalesCop4,
+    Value<int>? unitemizedSalesCop4,
+    Value<int?>? countedCashCop4,
+    Value<int?>? expectedCashCop4,
+    Value<int?>? cashDifferenceCop4,
+    Value<int?>? confirmedNequiSalesCop4,
+    Value<String?>? notes,
+    Value<String?>? closedAt,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return DailyClosuresCompanion(
+      id: id ?? this.id,
+      businessDate: businessDate ?? this.businessDate,
+      versionNumber: versionNumber ?? this.versionNumber,
+      isCurrent: isCurrent ?? this.isCurrent,
+      previousClosureId: previousClosureId ?? this.previousClosureId,
+      reopenReason: reopenReason ?? this.reopenReason,
+      closureStatus: closureStatus ?? this.closureStatus,
+      declarationScope: declarationScope ?? this.declarationScope,
+      declaredSalesCop4: declaredSalesCop4 ?? this.declaredSalesCop4,
+      itemizedSalesCop4: itemizedSalesCop4 ?? this.itemizedSalesCop4,
+      unitemizedSalesCop4: unitemizedSalesCop4 ?? this.unitemizedSalesCop4,
+      countedCashCop4: countedCashCop4 ?? this.countedCashCop4,
+      expectedCashCop4: expectedCashCop4 ?? this.expectedCashCop4,
+      cashDifferenceCop4: cashDifferenceCop4 ?? this.cashDifferenceCop4,
+      confirmedNequiSalesCop4:
+          confirmedNequiSalesCop4 ?? this.confirmedNequiSalesCop4,
+      notes: notes ?? this.notes,
+      closedAt: closedAt ?? this.closedAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessDate.present) {
+      map['business_date'] = Variable<String>(businessDate.value);
+    }
+    if (versionNumber.present) {
+      map['version_number'] = Variable<int>(versionNumber.value);
+    }
+    if (isCurrent.present) {
+      map['is_current'] = Variable<bool>(isCurrent.value);
+    }
+    if (previousClosureId.present) {
+      map['previous_closure_id'] = Variable<String>(previousClosureId.value);
+    }
+    if (reopenReason.present) {
+      map['reopen_reason'] = Variable<String>(reopenReason.value);
+    }
+    if (closureStatus.present) {
+      map['closure_status'] = Variable<String>(closureStatus.value);
+    }
+    if (declarationScope.present) {
+      map['declaration_scope'] = Variable<String>(declarationScope.value);
+    }
+    if (declaredSalesCop4.present) {
+      map['declared_sales_cop4'] = Variable<int>(declaredSalesCop4.value);
+    }
+    if (itemizedSalesCop4.present) {
+      map['itemized_sales_cop4'] = Variable<int>(itemizedSalesCop4.value);
+    }
+    if (unitemizedSalesCop4.present) {
+      map['unitemized_sales_cop4'] = Variable<int>(unitemizedSalesCop4.value);
+    }
+    if (countedCashCop4.present) {
+      map['counted_cash_cop4'] = Variable<int>(countedCashCop4.value);
+    }
+    if (expectedCashCop4.present) {
+      map['expected_cash_cop4'] = Variable<int>(expectedCashCop4.value);
+    }
+    if (cashDifferenceCop4.present) {
+      map['cash_difference_cop4'] = Variable<int>(cashDifferenceCop4.value);
+    }
+    if (confirmedNequiSalesCop4.present) {
+      map['confirmed_nequi_sales_cop4'] = Variable<int>(
+        confirmedNequiSalesCop4.value,
+      );
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (closedAt.present) {
+      map['closed_at'] = Variable<String>(closedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyClosuresCompanion(')
+          ..write('id: $id, ')
+          ..write('businessDate: $businessDate, ')
+          ..write('versionNumber: $versionNumber, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('previousClosureId: $previousClosureId, ')
+          ..write('reopenReason: $reopenReason, ')
+          ..write('closureStatus: $closureStatus, ')
+          ..write('declarationScope: $declarationScope, ')
+          ..write('declaredSalesCop4: $declaredSalesCop4, ')
+          ..write('itemizedSalesCop4: $itemizedSalesCop4, ')
+          ..write('unitemizedSalesCop4: $unitemizedSalesCop4, ')
+          ..write('countedCashCop4: $countedCashCop4, ')
+          ..write('expectedCashCop4: $expectedCashCop4, ')
+          ..write('cashDifferenceCop4: $cashDifferenceCop4, ')
+          ..write('confirmedNequiSalesCop4: $confirmedNequiSalesCop4, ')
+          ..write('notes: $notes, ')
+          ..write('closedAt: $closedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11825,6 +12957,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SaleReturnItemsTable saleReturnItems = $SaleReturnItemsTable(
     this,
   );
+  late final $DailyClosuresTable dailyClosures = $DailyClosuresTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -11848,6 +12981,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     saleItems,
     saleReturns,
     saleReturnItems,
+    dailyClosures,
   ];
 }
 
@@ -21198,6 +22332,616 @@ typedef $$SaleReturnItemsTableProcessedTableManager =
       SaleReturnItem,
       PrefetchHooks Function({bool saleReturnId, bool originalSaleItemId})
     >;
+typedef $$DailyClosuresTableCreateCompanionBuilder =
+    DailyClosuresCompanion Function({
+      required String id,
+      required String businessDate,
+      Value<int> versionNumber,
+      Value<bool> isCurrent,
+      Value<String?> previousClosureId,
+      Value<String?> reopenReason,
+      required String closureStatus,
+      required String declarationScope,
+      Value<int> declaredSalesCop4,
+      Value<int> itemizedSalesCop4,
+      Value<int> unitemizedSalesCop4,
+      Value<int?> countedCashCop4,
+      Value<int?> expectedCashCop4,
+      Value<int?> cashDifferenceCop4,
+      Value<int?> confirmedNequiSalesCop4,
+      Value<String?> notes,
+      Value<String?> closedAt,
+      required String createdAt,
+      required String updatedAt,
+      Value<int> rowid,
+    });
+typedef $$DailyClosuresTableUpdateCompanionBuilder =
+    DailyClosuresCompanion Function({
+      Value<String> id,
+      Value<String> businessDate,
+      Value<int> versionNumber,
+      Value<bool> isCurrent,
+      Value<String?> previousClosureId,
+      Value<String?> reopenReason,
+      Value<String> closureStatus,
+      Value<String> declarationScope,
+      Value<int> declaredSalesCop4,
+      Value<int> itemizedSalesCop4,
+      Value<int> unitemizedSalesCop4,
+      Value<int?> countedCashCop4,
+      Value<int?> expectedCashCop4,
+      Value<int?> cashDifferenceCop4,
+      Value<int?> confirmedNequiSalesCop4,
+      Value<String?> notes,
+      Value<String?> closedAt,
+      Value<String> createdAt,
+      Value<String> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$DailyClosuresTableReferences
+    extends BaseReferences<_$AppDatabase, $DailyClosuresTable, DailyClosure> {
+  $$DailyClosuresTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $DailyClosuresTable _previousClosureIdTable(_$AppDatabase db) => db
+      .dailyClosures
+      .createAlias('daily_closures__previous_closure_id__daily_closures__id');
+
+  $$DailyClosuresTableProcessedTableManager? get previousClosureId {
+    final $_column = $_itemColumn<String>('previous_closure_id');
+    if ($_column == null) return null;
+    final manager = $$DailyClosuresTableTableManager(
+      $_db,
+      $_db.dailyClosures,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_previousClosureIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$DailyClosuresTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyClosuresTable> {
+  $$DailyClosuresTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get businessDate => $composableBuilder(
+    column: $table.businessDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get versionNumber => $composableBuilder(
+    column: $table.versionNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reopenReason => $composableBuilder(
+    column: $table.reopenReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get closureStatus => $composableBuilder(
+    column: $table.closureStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get declarationScope => $composableBuilder(
+    column: $table.declarationScope,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get declaredSalesCop4 => $composableBuilder(
+    column: $table.declaredSalesCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get itemizedSalesCop4 => $composableBuilder(
+    column: $table.itemizedSalesCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitemizedSalesCop4 => $composableBuilder(
+    column: $table.unitemizedSalesCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get countedCashCop4 => $composableBuilder(
+    column: $table.countedCashCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get expectedCashCop4 => $composableBuilder(
+    column: $table.expectedCashCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cashDifferenceCop4 => $composableBuilder(
+    column: $table.cashDifferenceCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get confirmedNequiSalesCop4 => $composableBuilder(
+    column: $table.confirmedNequiSalesCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get closedAt => $composableBuilder(
+    column: $table.closedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DailyClosuresTableFilterComposer get previousClosureId {
+    final $$DailyClosuresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.previousClosureId,
+      referencedTable: $db.dailyClosures,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DailyClosuresTableFilterComposer(
+            $db: $db,
+            $table: $db.dailyClosures,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyClosuresTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyClosuresTable> {
+  $$DailyClosuresTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get businessDate => $composableBuilder(
+    column: $table.businessDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get versionNumber => $composableBuilder(
+    column: $table.versionNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reopenReason => $composableBuilder(
+    column: $table.reopenReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get closureStatus => $composableBuilder(
+    column: $table.closureStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get declarationScope => $composableBuilder(
+    column: $table.declarationScope,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get declaredSalesCop4 => $composableBuilder(
+    column: $table.declaredSalesCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get itemizedSalesCop4 => $composableBuilder(
+    column: $table.itemizedSalesCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitemizedSalesCop4 => $composableBuilder(
+    column: $table.unitemizedSalesCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get countedCashCop4 => $composableBuilder(
+    column: $table.countedCashCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get expectedCashCop4 => $composableBuilder(
+    column: $table.expectedCashCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cashDifferenceCop4 => $composableBuilder(
+    column: $table.cashDifferenceCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get confirmedNequiSalesCop4 => $composableBuilder(
+    column: $table.confirmedNequiSalesCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get closedAt => $composableBuilder(
+    column: $table.closedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DailyClosuresTableOrderingComposer get previousClosureId {
+    final $$DailyClosuresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.previousClosureId,
+      referencedTable: $db.dailyClosures,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DailyClosuresTableOrderingComposer(
+            $db: $db,
+            $table: $db.dailyClosures,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyClosuresTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyClosuresTable> {
+  $$DailyClosuresTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get businessDate => $composableBuilder(
+    column: $table.businessDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get versionNumber => $composableBuilder(
+    column: $table.versionNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isCurrent =>
+      $composableBuilder(column: $table.isCurrent, builder: (column) => column);
+
+  GeneratedColumn<String> get reopenReason => $composableBuilder(
+    column: $table.reopenReason,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get closureStatus => $composableBuilder(
+    column: $table.closureStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get declarationScope => $composableBuilder(
+    column: $table.declarationScope,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get declaredSalesCop4 => $composableBuilder(
+    column: $table.declaredSalesCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get itemizedSalesCop4 => $composableBuilder(
+    column: $table.itemizedSalesCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unitemizedSalesCop4 => $composableBuilder(
+    column: $table.unitemizedSalesCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get countedCashCop4 => $composableBuilder(
+    column: $table.countedCashCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get expectedCashCop4 => $composableBuilder(
+    column: $table.expectedCashCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cashDifferenceCop4 => $composableBuilder(
+    column: $table.cashDifferenceCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get confirmedNequiSalesCop4 => $composableBuilder(
+    column: $table.confirmedNequiSalesCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get closedAt =>
+      $composableBuilder(column: $table.closedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$DailyClosuresTableAnnotationComposer get previousClosureId {
+    final $$DailyClosuresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.previousClosureId,
+      referencedTable: $db.dailyClosures,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DailyClosuresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.dailyClosures,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyClosuresTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyClosuresTable,
+          DailyClosure,
+          $$DailyClosuresTableFilterComposer,
+          $$DailyClosuresTableOrderingComposer,
+          $$DailyClosuresTableAnnotationComposer,
+          $$DailyClosuresTableCreateCompanionBuilder,
+          $$DailyClosuresTableUpdateCompanionBuilder,
+          (DailyClosure, $$DailyClosuresTableReferences),
+          DailyClosure,
+          PrefetchHooks Function({bool previousClosureId})
+        > {
+  $$DailyClosuresTableTableManager(_$AppDatabase db, $DailyClosuresTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyClosuresTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyClosuresTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyClosuresTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessDate = const Value.absent(),
+                Value<int> versionNumber = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                Value<String?> previousClosureId = const Value.absent(),
+                Value<String?> reopenReason = const Value.absent(),
+                Value<String> closureStatus = const Value.absent(),
+                Value<String> declarationScope = const Value.absent(),
+                Value<int> declaredSalesCop4 = const Value.absent(),
+                Value<int> itemizedSalesCop4 = const Value.absent(),
+                Value<int> unitemizedSalesCop4 = const Value.absent(),
+                Value<int?> countedCashCop4 = const Value.absent(),
+                Value<int?> expectedCashCop4 = const Value.absent(),
+                Value<int?> cashDifferenceCop4 = const Value.absent(),
+                Value<int?> confirmedNequiSalesCop4 = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> closedAt = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyClosuresCompanion(
+                id: id,
+                businessDate: businessDate,
+                versionNumber: versionNumber,
+                isCurrent: isCurrent,
+                previousClosureId: previousClosureId,
+                reopenReason: reopenReason,
+                closureStatus: closureStatus,
+                declarationScope: declarationScope,
+                declaredSalesCop4: declaredSalesCop4,
+                itemizedSalesCop4: itemizedSalesCop4,
+                unitemizedSalesCop4: unitemizedSalesCop4,
+                countedCashCop4: countedCashCop4,
+                expectedCashCop4: expectedCashCop4,
+                cashDifferenceCop4: cashDifferenceCop4,
+                confirmedNequiSalesCop4: confirmedNequiSalesCop4,
+                notes: notes,
+                closedAt: closedAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessDate,
+                Value<int> versionNumber = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                Value<String?> previousClosureId = const Value.absent(),
+                Value<String?> reopenReason = const Value.absent(),
+                required String closureStatus,
+                required String declarationScope,
+                Value<int> declaredSalesCop4 = const Value.absent(),
+                Value<int> itemizedSalesCop4 = const Value.absent(),
+                Value<int> unitemizedSalesCop4 = const Value.absent(),
+                Value<int?> countedCashCop4 = const Value.absent(),
+                Value<int?> expectedCashCop4 = const Value.absent(),
+                Value<int?> cashDifferenceCop4 = const Value.absent(),
+                Value<int?> confirmedNequiSalesCop4 = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> closedAt = const Value.absent(),
+                required String createdAt,
+                required String updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DailyClosuresCompanion.insert(
+                id: id,
+                businessDate: businessDate,
+                versionNumber: versionNumber,
+                isCurrent: isCurrent,
+                previousClosureId: previousClosureId,
+                reopenReason: reopenReason,
+                closureStatus: closureStatus,
+                declarationScope: declarationScope,
+                declaredSalesCop4: declaredSalesCop4,
+                itemizedSalesCop4: itemizedSalesCop4,
+                unitemizedSalesCop4: unitemizedSalesCop4,
+                countedCashCop4: countedCashCop4,
+                expectedCashCop4: expectedCashCop4,
+                cashDifferenceCop4: cashDifferenceCop4,
+                confirmedNequiSalesCop4: confirmedNequiSalesCop4,
+                notes: notes,
+                closedAt: closedAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DailyClosuresTable, DailyClosure>(table),
+                  $$DailyClosuresTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({previousClosureId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (previousClosureId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.previousClosureId,
+                        referencedTable: $$DailyClosuresTableReferences
+                            ._previousClosureIdTable(db),
+                        referencedColumn: $$DailyClosuresTableReferences
+                            ._previousClosureIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DailyClosuresTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyClosuresTable,
+      DailyClosure,
+      $$DailyClosuresTableFilterComposer,
+      $$DailyClosuresTableOrderingComposer,
+      $$DailyClosuresTableAnnotationComposer,
+      $$DailyClosuresTableCreateCompanionBuilder,
+      $$DailyClosuresTableUpdateCompanionBuilder,
+      (DailyClosure, $$DailyClosuresTableReferences),
+      DailyClosure,
+      PrefetchHooks Function({bool previousClosureId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -21238,4 +22982,6 @@ class $AppDatabaseManager {
       $$SaleReturnsTableTableManager(_db, _db.saleReturns);
   $$SaleReturnItemsTableTableManager get saleReturnItems =>
       $$SaleReturnItemsTableTableManager(_db, _db.saleReturnItems);
+  $$DailyClosuresTableTableManager get dailyClosures =>
+      $$DailyClosuresTableTableManager(_db, _db.dailyClosures);
 }

@@ -5,6 +5,8 @@ import 'package:mi_negocio/core/database/app_database.dart';
 import 'package:mi_negocio/core/money/money.dart';
 import 'package:mi_negocio/core/quantity/quantity.dart';
 import 'package:mi_negocio/core/theme/app_theme.dart';
+import 'package:mi_negocio/features/daily_closure/application/daily_closure_providers.dart';
+import 'package:mi_negocio/features/daily_closure/domain/daily_closure_models.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/domain/inventory_models.dart';
 import 'package:mi_negocio/features/sales/application/sales_providers.dart';
@@ -33,6 +35,8 @@ class _NewSaleDialogState extends ConsumerState<NewSaleDialog> {
   final List<_CartLine> _cart = [];
   int _step = 1; // 1 = select items, 2 = review & collect payment, 3 = confirmed
   SalePaymentMethod _paymentMethod = SalePaymentMethod.cash;
+  SaleClosureInclusion _closureInclusion =
+      SaleClosureInclusion.includedInDeclared;
   RecordSaleResult? _confirmedResult;
   bool _isSaving = false;
   String? _errorText;
@@ -231,6 +235,7 @@ class _NewSaleDialogState extends ConsumerState<NewSaleDialog> {
             cashReceivedCop4: cashReceivedCop4,
             cashPortionCop4: cashPortionCop4,
             nequiPortionCop4: nequiPortionCop4,
+            closureInclusion: _closureInclusion,
           );
       setState(() {
         _isSaving = false;
@@ -762,6 +767,33 @@ class _NewSaleDialogState extends ConsumerState<NewSaleDialog> {
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
+            ),
+          ],
+          if (ref
+                  .watch(dailyReconciliationProvider(widget.saleDate))
+                  .valueOrNull
+                  ?.declarationScope ==
+              DeclarationScope.totalDaySales) ...[
+            const SizedBox(height: 14),
+            DropdownButtonFormField<SaleClosureInclusion>(
+              initialValue: _closureInclusion,
+              decoration: const InputDecoration(
+                labelText: 'Relación con el cierre del día',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(
+                  value: SaleClosureInclusion.includedInDeclared,
+                  child: Text('Ya incluida en el total declarado del cierre'),
+                ),
+                DropdownMenuItem(
+                  value: SaleClosureInclusion.additionalToDeclared,
+                  child: Text('Venta adicional fuera del total declarado'),
+                ),
+              ],
+              onChanged: (v) {
+                if (v != null) setState(() => _closureInclusion = v);
+              },
             ),
           ],
         ],
