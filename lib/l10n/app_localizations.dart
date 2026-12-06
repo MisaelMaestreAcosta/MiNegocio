@@ -468,6 +468,168 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Confirmar'**
   String get confirmAction;
+
+  /// No description provided for @purchasesTabPurchases.
+  ///
+  /// In es, this message translates to:
+  /// **'Compras'**
+  String get purchasesTabPurchases;
+
+  /// No description provided for @purchasesTabSuppliers.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedores'**
+  String get purchasesTabSuppliers;
+
+  /// No description provided for @purchasesTabShoppingList.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista de compras'**
+  String get purchasesTabShoppingList;
+
+  /// No description provided for @purchasesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mercancía recibida y distribuidores de la papelería · Valores en COP'**
+  String get purchasesSubtitle;
+
+  /// No description provided for @suppliersSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Directorio de distribuidores de la papelería.'**
+  String get suppliersSubtitle;
+
+  /// No description provided for @shoppingListSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planificación de reposición mensual y control contra presupuesto · Valores en COP'**
+  String get shoppingListSubtitle;
+
+  /// No description provided for @latestPurchasesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimas compras'**
+  String get latestPurchasesTitle;
+
+  /// No description provided for @latestPurchasesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Los importes corresponden a mercancía que ingresó al inventario.'**
+  String get latestPurchasesHint;
+
+  /// No description provided for @consultInventoryLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Consultar inventario'**
+  String get consultInventoryLink;
+
+  /// No description provided for @actionRegisterPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar compra'**
+  String get actionRegisterPurchase;
+
+  /// No description provided for @actionNewSupplier.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo proveedor'**
+  String get actionNewSupplier;
+
+  /// No description provided for @actionSuggestLowStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir faltantes'**
+  String get actionSuggestLowStock;
+
+  /// No description provided for @actionAddToShoppingList.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar a lista'**
+  String get actionAddToShoppingList;
+
+  /// No description provided for @actionConvertListToPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar compra desde lista'**
+  String get actionConvertListToPurchase;
+
+  /// No description provided for @colDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get colDate;
+
+  /// No description provided for @colSupplier.
+  ///
+  /// In es, this message translates to:
+  /// **'Proveedor'**
+  String get colSupplier;
+
+  /// No description provided for @colReceivedMerchandise.
+  ///
+  /// In es, this message translates to:
+  /// **'Mercancía recibida'**
+  String get colReceivedMerchandise;
+
+  /// No description provided for @colUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades'**
+  String get colUnits;
+
+  /// No description provided for @colPayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago'**
+  String get colPayment;
+
+  /// No description provided for @colTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get colTotal;
+
+  /// No description provided for @colSupplierName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get colSupplierName;
+
+  /// No description provided for @colProductLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Línea de productos'**
+  String get colProductLine;
+
+  /// No description provided for @colContact.
+  ///
+  /// In es, this message translates to:
+  /// **'Contacto'**
+  String get colContact;
+
+  /// No description provided for @colLastPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Última compra'**
+  String get colLastPurchase;
+
+  /// No description provided for @emptyPurchasesMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has registrado compras. Usa «Registrar compra» para ingresar mercancía y actualizar costos.'**
+  String get emptyPurchasesMessage;
+
+  /// No description provided for @emptySuppliersMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes proveedores registrados. Agrega tus mayoristas habituales.'**
+  String get emptySuppliersMessage;
+
+  /// No description provided for @emptyShoppingListMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu lista de compras está vacía. Usa «Sugerir faltantes» o agrega artículos manualmente.'**
+  String get emptyShoppingListMessage;
 }
 
 class _AppLocalizationsDelegate

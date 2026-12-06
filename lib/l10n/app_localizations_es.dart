@@ -204,4 +204,92 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get confirmAction => 'Confirmar';
+
+  @override
+  String get purchasesTabPurchases => 'Compras';
+
+  @override
+  String get purchasesTabSuppliers => 'Proveedores';
+
+  @override
+  String get purchasesTabShoppingList => 'Lista de compras';
+
+  @override
+  String get purchasesSubtitle =>
+      'Mercancía recibida y distribuidores de la papelería · Valores en COP';
+
+  @override
+  String get suppliersSubtitle =>
+      'Directorio de distribuidores de la papelería.';
+
+  @override
+  String get shoppingListSubtitle =>
+      'Planificación de reposición mensual y control contra presupuesto · Valores en COP';
+
+  @override
+  String get latestPurchasesTitle => 'Últimas compras';
+
+  @override
+  String get latestPurchasesHint =>
+      'Los importes corresponden a mercancía que ingresó al inventario.';
+
+  @override
+  String get consultInventoryLink => 'Consultar inventario';
+
+  @override
+  String get actionRegisterPurchase => 'Registrar compra';
+
+  @override
+  String get actionNewSupplier => 'Nuevo proveedor';
+
+  @override
+  String get actionSuggestLowStock => 'Sugerir faltantes';
+
+  @override
+  String get actionAddToShoppingList => 'Agregar a lista';
+
+  @override
+  String get actionConvertListToPurchase => 'Registrar compra desde lista';
+
+  @override
+  String get colDate => 'Fecha';
+
+  @override
+  String get colSupplier => 'Proveedor';
+
+  @override
+  String get colReceivedMerchandise => 'Mercancía recibida';
+
+  @override
+  String get colUnits => 'Unidades';
+
+  @override
+  String get colPayment => 'Pago';
+
+  @override
+  String get colTotal => 'Total';
+
+  @override
+  String get colSupplierName => 'Nombre';
+
+  @override
+  String get colProductLine => 'Línea de productos';
+
+  @override
+  String get colContact => 'Contacto';
+
+  @override
+  String get colLastPurchase => 'Última compra';
+
+  @override
+  String get emptyPurchasesMessage =>
+      'Aún no has registrado compras. Usa «Registrar compra» para ingresar mercancía y actualizar costos.';
+
+  @override
+  String get emptySuppliersMessage =>
+      'Aún no tienes proveedores registrados. Agrega tus mayoristas habituales.';
+
+  @override
+  String get emptyShoppingListMessage =>
+      'Tu lista de compras está vacía. Usa «Sugerir faltantes» o agrega artículos manualmente.';
 }

@@ -4,6 +4,7 @@ import 'package:mi_negocio/app/app_shell.dart';
 import 'package:mi_negocio/core/widgets/module_placeholder_page.dart';
 import 'package:mi_negocio/features/home/presentation/home_page.dart';
 import 'package:mi_negocio/features/inventory/presentation/inventory_page.dart';
+import 'package:mi_negocio/features/purchases/presentation/purchases_page.dart';
 import 'package:mi_negocio/l10n/app_localizations.dart';
 
 /// Declarative desktop router for all MiNegocio modules.
@@ -30,10 +31,7 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: '/purchases',
-            builder: (context, state) => ModulePlaceholderPage(
-              title: AppLocalizations.of(context)!.navPurchases,
-              icon: Icons.local_shipping_outlined,
-            ),
+            builder: (context, state) => const PurchasesPage(),
           ),
           GoRoute(
             path: '/expenses',

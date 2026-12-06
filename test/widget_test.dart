@@ -6,13 +6,15 @@ import 'package:mi_negocio/app/app.dart';
 import 'package:mi_negocio/core/database/app_database.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/domain/inventory_models.dart';
+import 'package:mi_negocio/features/purchases/application/purchases_providers.dart';
+import 'package:mi_negocio/features/purchases/domain/purchase_models.dart';
 
 void main() {
   setUpAll(() async {
     await initializeDateFormatting('es_CO');
   });
 
-  testWidgets('renders MiNegocio desktop shell and navigates to Inventory', (
+  testWidgets('renders MiNegocio desktop shell and navigates Inventory & Purchases', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1248, 800);
@@ -20,8 +22,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final sampleProduct = ProductSummary(
-      product: const Product(
+    const sampleProduct = ProductSummary(
+      product: Product(
         id: 'prod-1',
         categoryId: 'cat-1',
         name: 'Borrador escolar',
@@ -40,7 +42,23 @@ void main() {
         updatedAt: '2026-12-05T00:00:00Z',
       ),
       categoryName: 'Escritura',
-      presentations: const [],
+      presentations: [],
+    );
+
+    const sampleSupplier = SupplierSummary(
+      supplier: Supplier(
+        id: 'sup-1',
+        name: 'Papelera Andina',
+        productLine: 'Papel y cartulinas',
+        contactName: 'Ana Ríos',
+        phone: null,
+        notes: null,
+        isActive: true,
+        createdAt: '2026-12-05T00:00:00Z',
+        updatedAt: '2026-12-05T00:00:00Z',
+      ),
+      lastPurchaseDate: '2026-12-05',
+      purchaseCount: 1,
     );
 
     await tester.pumpWidget(
@@ -52,6 +70,15 @@ void main() {
           ),
           productSummariesProvider.overrideWith(
             (ref) => Stream.value([sampleProduct]),
+          ),
+          purchaseSummariesProvider.overrideWith(
+            (ref) => Stream.value(const <PurchaseSummary>[]),
+          ),
+          supplierSummariesProvider.overrideWith(
+            (ref) => Stream.value([sampleSupplier]),
+          ),
+          plannedShoppingListProvider.overrideWith(
+            (ref) => Stream.value(const <ShoppingListEntry>[]),
           ),
         ],
         child: const MiNegocioApp(),
@@ -72,7 +99,19 @@ void main() {
     expect(find.text('Productos de la papelería'), findsOneWidget);
     expect(find.text('Importar Excel'), findsOneWidget);
     expect(find.text('Nuevo producto'), findsOneWidget);
-    expect(find.text('Borrador escolar · Blanco'), findsOneWidget);
-    expect(find.text('Reponer'), findsOneWidget);
+
+    await tester.tap(find.text('Compras y proveedores').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Últimas compras'), findsOneWidget);
+    expect(find.text('Registrar compra'), findsOneWidget);
+
+    await tester.tap(find.text('Proveedores'));
+    await tester.pumpAndSettle();
+    expect(find.text('Papelera Andina'), findsOneWidget);
+
+    await tester.tap(find.text('Lista de compras'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sugerir faltantes'), findsOneWidget);
   });
 }

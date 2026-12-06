@@ -150,6 +150,103 @@ class PhysicalCounts extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Wholesalers and regular suppliers for the stationery store.
+class Suppliers extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().unique()();
+  TextColumn get productLine => text().nullable()();
+  TextColumn get contactName => text().nullable()();
+  TextColumn get phone => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Monthly or periodic merchandise purchases from suppliers (RN04 / RN05 / CA04).
+class Purchases extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get supplierId => text().nullable().references(Suppliers, #id)();
+  TextColumn get purchaseDate => text()();
+  TextColumn get invoiceRef => text().nullable()();
+  IntColumn get subtotalCop4 => integer()();
+  IntColumn get additionalCostsCop4 => integer().withDefault(const Constant(0))();
+  TextColumn get additionalCostAllocation =>
+      text().withDefault(const Constant('PRORATED_TO_COST'))();
+  IntColumn get totalCop4 => integer()();
+  TextColumn get paymentMethod => text()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Line items purchased in bulk or unit presentations with computed base unit cost.
+class PurchaseItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get purchaseId => text().references(Purchases, #id)();
+  TextColumn get productId => text().references(Products, #id)();
+  TextColumn get presentationId =>
+      text().nullable().references(ProductPresentations, #id)();
+  TextColumn get presentationNameSnapshot => text().nullable()();
+  IntColumn get presentationQtyMilli => integer()();
+  IntColumn get unitsPerPresentationMilli => integer()();
+  IntColumn get totalBaseUnitsMilli => integer()();
+  IntColumn get lineCostCop4 => integer()();
+  IntColumn get allocatedExtraCostCop4 =>
+      integer().withDefault(const Constant(0))();
+  IntColumn get computedUnitCostCop4 => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Planned restock items for shopping list and budget comparison.
+class ShoppingListItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get productId => text().nullable().references(Products, #id)();
+  TextColumn get customItemName => text().nullable()();
+  TextColumn get presentationId =>
+      text().nullable().references(ProductPresentations, #id)();
+  IntColumn get plannedQtyMilli => integer()();
+  IntColumn get estimatedLineCostCop4 =>
+      integer().withDefault(const Constant(0))();
+  TextColumn get status => text().withDefault(const Constant('PLANNED'))();
+  TextColumn get notes => text().nullable()();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Immutable cash drawer and personal Nequi ledger (RN06).
+class MoneyMovements extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get movementDate => text()();
+  TextColumn get movementTimestamp => text()();
+  TextColumn get account => text()();
+  TextColumn get direction => text()();
+  TextColumn get category => text()();
+  IntColumn get amountCop4 => integer()();
+  TextColumn get referenceType => text().nullable()();
+  TextColumn get referenceId => text().nullable()();
+  TextColumn get transferGroupId => text().nullable()();
+  BoolColumn get isReconciled =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get notes => text().nullable()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Formats a [DateTime] as a local YYYY-MM-DD business date string.
 String formatIsoDate(DateTime date) {
   final y = date.year.toString().padLeft(4, '0');
@@ -168,6 +265,11 @@ String formatIsoDate(DateTime date) {
     InventoryImports,
     InventoryMovements,
     PhysicalCounts,
+    Suppliers,
+    Purchases,
+    PurchaseItems,
+    ShoppingListItems,
+    MoneyMovements,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -184,12 +286,21 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(suppliers);
+        await m.createTable(purchases);
+        await m.createTable(purchaseItems);
+        await m.createTable(shoppingListItems);
+        await m.createTable(moneyMovements);
+      }
     },
     beforeOpen: (details) async {
       // Enforce power-loss resilience and referential integrity (RN08 / CA10).
