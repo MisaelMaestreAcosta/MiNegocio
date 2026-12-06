@@ -708,6 +708,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Devolución / cambio'**
   String get actionReturnOrExchange;
+
+  /// No description provided for @actionCloseDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar el día'**
+  String get actionCloseDay;
+
+  /// No description provided for @actionReopenClosure.
+  ///
+  /// In es, this message translates to:
+  /// **'Corregir cierre'**
+  String get actionReopenClosure;
+
+  /// No description provided for @closureCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Conciliación del día'**
+  String get closureCardTitle;
+
+  /// No description provided for @closureStatusNoInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin información'**
+  String get closureStatusNoInfo;
+
+  /// No description provided for @closureStatusOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Jornada abierta'**
+  String get closureStatusOpen;
+
+  /// No description provided for @closureStatusPartial.
+  ///
+  /// In es, this message translates to:
+  /// **'Cierre parcial'**
+  String get closureStatusPartial;
+
+  /// No description provided for @closureStatusComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Día completo'**
+  String get closureStatusComplete;
+
+  /// No description provided for @closureStatusZeroConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Cero ventas confirmadas'**
+  String get closureStatusZeroConfirmed;
+
+  /// No description provided for @closureStatusDiscrepancy.
+  ///
+  /// In es, this message translates to:
+  /// **'Discrepancia por revisar'**
+  String get closureStatusDiscrepancy;
 }
 
 class _AppLocalizationsDelegate
