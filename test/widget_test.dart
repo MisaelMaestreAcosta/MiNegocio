@@ -4,6 +4,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mi_negocio/app/app.dart';
 import 'package:mi_negocio/core/database/app_database.dart';
+import 'package:mi_negocio/features/daily_closure/application/daily_closure_providers.dart';
+import 'package:mi_negocio/features/daily_closure/domain/daily_closure_calculator.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/domain/inventory_models.dart';
 import 'package:mi_negocio/features/purchases/application/purchases_providers.dart';
@@ -63,6 +65,18 @@ void main() {
       purchaseCount: 1,
     );
 
+    final sampleReconciliation = DailyClosureCalculator.reconcile(
+      businessDate: formatIsoDate(DateTime.now()),
+      declarationScope: null,
+      declaredSalesCop4: 0,
+      includedItemizedSalesCop4: 0,
+      additionalItemizedSalesCop4: 0,
+      knownCostRevenueCop4: 0,
+      knownCostOfSalesCop4: 0,
+      hasMissingItemCosts: false,
+      expectedCashCop4: 0,
+    );
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -88,6 +102,12 @@ void main() {
           activeServicesProvider.overrideWith(
             (ref) => Stream.value(const <ServiceDefinition>[]),
           ),
+          todayReconciliationProvider.overrideWith(
+            (ref) => Stream.value(sampleReconciliation),
+          ),
+          dailyReconciliationProvider.overrideWith(
+            (ref, date) => Stream.value(sampleReconciliation),
+          ),
         ],
         child: const MiNegocioApp(),
       ),
@@ -98,6 +118,7 @@ void main() {
     expect(find.text('Punto de venta'), findsOneWidget);
     expect(find.text('1 producto'), findsOneWidget);
     expect(find.text('Consulta rápida de precios y ganancia'), findsOneWidget);
+    expect(find.text('Conciliación del día'), findsOneWidget);
     expect(find.text('Borrador escolar · Blanco'), findsOneWidget);
     expect(find.text('Modo local'), findsOneWidget);
 
@@ -125,6 +146,7 @@ void main() {
     await tester.tap(find.text('Ventas').first);
     await tester.pumpAndSettle();
     expect(find.text('Ventas del día'), findsNWidgets(2));
+    expect(find.text('Conciliación del día'), findsOneWidget);
     expect(find.text('Servicios'), findsOneWidget);
   });
 }
