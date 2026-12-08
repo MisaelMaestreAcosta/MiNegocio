@@ -366,6 +366,42 @@ class DailyClosures extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Expense categories supporting shared household/store default splits (RN05 / CA07).
+class ExpenseCategories extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().unique()();
+  BoolColumn get isSharedByDefault =>
+      boolean().withDefault(const Constant(false))();
+  IntColumn get defaultBusinessShareBps => integer().nullable()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Operating and shared expenses with explicit business percentage allocation (RN05 / CA07).
+class Expenses extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get categoryId => text().references(ExpenseCategories, #id)();
+  TextColumn get expenseDate => text()();
+  TextColumn get periodLabel => text().nullable()();
+  TextColumn get description => text()();
+  IntColumn get totalBillCop4 => integer()();
+  IntColumn get businessShareBps => integer().nullable()();
+  IntColumn get businessAmountCop4 => integer().nullable()();
+  TextColumn get allocationStatus => text()();
+  TextColumn get allocationBasis => text().nullable()();
+  TextColumn get paidFrom => text()();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Formats a [DateTime] as a local YYYY-MM-DD business date string.
 String formatIsoDate(DateTime date) {
   final y = date.year.toString().padLeft(4, '0');
@@ -395,6 +431,8 @@ String formatIsoDate(DateTime date) {
     SaleReturns,
     SaleReturnItems,
     DailyClosures,
+    ExpenseCategories,
+    Expenses,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -411,7 +449,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -443,6 +481,10 @@ class AppDatabase extends _$AppDatabase {
           'CREATE UNIQUE INDEX IF NOT EXISTS idx_daily_closures_current_date '
           'ON daily_closures(business_date) WHERE is_current = 1;',
         );
+      }
+      if (from < 5) {
+        await m.createTable(expenseCategories);
+        await m.createTable(expenses);
       }
     },
     beforeOpen: (details) async {

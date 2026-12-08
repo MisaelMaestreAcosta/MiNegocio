@@ -12925,6 +12925,1354 @@ class DailyClosuresCompanion extends UpdateCompanion<DailyClosure> {
   }
 }
 
+class $ExpenseCategoriesTable extends ExpenseCategories
+    with TableInfo<$ExpenseCategoriesTable, ExpenseCategory> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExpenseCategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _isSharedByDefaultMeta = const VerificationMeta(
+    'isSharedByDefault',
+  );
+  @override
+  late final GeneratedColumn<bool> isSharedByDefault = GeneratedColumn<bool>(
+    'is_shared_by_default',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_shared_by_default" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _defaultBusinessShareBpsMeta =
+      const VerificationMeta('defaultBusinessShareBps');
+  @override
+  late final GeneratedColumn<int> defaultBusinessShareBps =
+      GeneratedColumn<int>(
+        'default_business_share_bps',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    isSharedByDefault,
+    defaultBusinessShareBps,
+    isActive,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'expense_categories';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExpenseCategory> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('is_shared_by_default')) {
+      context.handle(
+        _isSharedByDefaultMeta,
+        isSharedByDefault.isAcceptableOrUnknown(
+          data['is_shared_by_default']!,
+          _isSharedByDefaultMeta,
+        ),
+      );
+    }
+    if (data.containsKey('default_business_share_bps')) {
+      context.handle(
+        _defaultBusinessShareBpsMeta,
+        defaultBusinessShareBps.isAcceptableOrUnknown(
+          data['default_business_share_bps']!,
+          _defaultBusinessShareBpsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExpenseCategory map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExpenseCategory(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      isSharedByDefault: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_shared_by_default'],
+      )!,
+      defaultBusinessShareBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}default_business_share_bps'],
+      ),
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExpenseCategoriesTable createAlias(String alias) {
+    return $ExpenseCategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class ExpenseCategory extends DataClass implements Insertable<ExpenseCategory> {
+  final String id;
+  final String name;
+  final bool isSharedByDefault;
+  final int? defaultBusinessShareBps;
+  final bool isActive;
+  final String createdAt;
+  final String updatedAt;
+  const ExpenseCategory({
+    required this.id,
+    required this.name,
+    required this.isSharedByDefault,
+    this.defaultBusinessShareBps,
+    required this.isActive,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['is_shared_by_default'] = Variable<bool>(isSharedByDefault);
+    if (!nullToAbsent || defaultBusinessShareBps != null) {
+      map['default_business_share_bps'] = Variable<int>(
+        defaultBusinessShareBps,
+      );
+    }
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  ExpenseCategoriesCompanion toCompanion(bool nullToAbsent) {
+    return ExpenseCategoriesCompanion(
+      id: Value(id),
+      name: Value(name),
+      isSharedByDefault: Value(isSharedByDefault),
+      defaultBusinessShareBps: defaultBusinessShareBps == null && nullToAbsent
+          ? const Value.absent()
+          : Value(defaultBusinessShareBps),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ExpenseCategory.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExpenseCategory(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      isSharedByDefault: serializer.fromJson<bool>(json['isSharedByDefault']),
+      defaultBusinessShareBps: serializer.fromJson<int?>(
+        json['defaultBusinessShareBps'],
+      ),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'isSharedByDefault': serializer.toJson<bool>(isSharedByDefault),
+      'defaultBusinessShareBps': serializer.toJson<int?>(
+        defaultBusinessShareBps,
+      ),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  ExpenseCategory copyWith({
+    String? id,
+    String? name,
+    bool? isSharedByDefault,
+    Value<int?> defaultBusinessShareBps = const Value.absent(),
+    bool? isActive,
+    String? createdAt,
+    String? updatedAt,
+  }) => ExpenseCategory(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    isSharedByDefault: isSharedByDefault ?? this.isSharedByDefault,
+    defaultBusinessShareBps: defaultBusinessShareBps.present
+        ? defaultBusinessShareBps.value
+        : this.defaultBusinessShareBps,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ExpenseCategory copyWithCompanion(ExpenseCategoriesCompanion data) {
+    return ExpenseCategory(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      isSharedByDefault: data.isSharedByDefault.present
+          ? data.isSharedByDefault.value
+          : this.isSharedByDefault,
+      defaultBusinessShareBps: data.defaultBusinessShareBps.present
+          ? data.defaultBusinessShareBps.value
+          : this.defaultBusinessShareBps,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpenseCategory(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('isSharedByDefault: $isSharedByDefault, ')
+          ..write('defaultBusinessShareBps: $defaultBusinessShareBps, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    isSharedByDefault,
+    defaultBusinessShareBps,
+    isActive,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExpenseCategory &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.isSharedByDefault == this.isSharedByDefault &&
+          other.defaultBusinessShareBps == this.defaultBusinessShareBps &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ExpenseCategoriesCompanion extends UpdateCompanion<ExpenseCategory> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<bool> isSharedByDefault;
+  final Value<int?> defaultBusinessShareBps;
+  final Value<bool> isActive;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const ExpenseCategoriesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.isSharedByDefault = const Value.absent(),
+    this.defaultBusinessShareBps = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpenseCategoriesCompanion.insert({
+    required String id,
+    required String name,
+    this.isSharedByDefault = const Value.absent(),
+    this.defaultBusinessShareBps = const Value.absent(),
+    this.isActive = const Value.absent(),
+    required String createdAt,
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ExpenseCategory> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<bool>? isSharedByDefault,
+    Expression<int>? defaultBusinessShareBps,
+    Expression<bool>? isActive,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (isSharedByDefault != null) 'is_shared_by_default': isSharedByDefault,
+      if (defaultBusinessShareBps != null)
+        'default_business_share_bps': defaultBusinessShareBps,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpenseCategoriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<bool>? isSharedByDefault,
+    Value<int?>? defaultBusinessShareBps,
+    Value<bool>? isActive,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ExpenseCategoriesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      isSharedByDefault: isSharedByDefault ?? this.isSharedByDefault,
+      defaultBusinessShareBps:
+          defaultBusinessShareBps ?? this.defaultBusinessShareBps,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (isSharedByDefault.present) {
+      map['is_shared_by_default'] = Variable<bool>(isSharedByDefault.value);
+    }
+    if (defaultBusinessShareBps.present) {
+      map['default_business_share_bps'] = Variable<int>(
+        defaultBusinessShareBps.value,
+      );
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpenseCategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('isSharedByDefault: $isSharedByDefault, ')
+          ..write('defaultBusinessShareBps: $defaultBusinessShareBps, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExpensesTable extends Expenses with TableInfo<$ExpensesTable, Expense> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExpensesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationKeyMeta = const VerificationMeta(
+    'operationKey',
+  );
+  @override
+  late final GeneratedColumn<String> operationKey = GeneratedColumn<String>(
+    'operation_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES expense_categories (id)',
+    ),
+  );
+  static const VerificationMeta _expenseDateMeta = const VerificationMeta(
+    'expenseDate',
+  );
+  @override
+  late final GeneratedColumn<String> expenseDate = GeneratedColumn<String>(
+    'expense_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _periodLabelMeta = const VerificationMeta(
+    'periodLabel',
+  );
+  @override
+  late final GeneratedColumn<String> periodLabel = GeneratedColumn<String>(
+    'period_label',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalBillCop4Meta = const VerificationMeta(
+    'totalBillCop4',
+  );
+  @override
+  late final GeneratedColumn<int> totalBillCop4 = GeneratedColumn<int>(
+    'total_bill_cop4',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessShareBpsMeta = const VerificationMeta(
+    'businessShareBps',
+  );
+  @override
+  late final GeneratedColumn<int> businessShareBps = GeneratedColumn<int>(
+    'business_share_bps',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _businessAmountCop4Meta =
+      const VerificationMeta('businessAmountCop4');
+  @override
+  late final GeneratedColumn<int> businessAmountCop4 = GeneratedColumn<int>(
+    'business_amount_cop4',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _allocationStatusMeta = const VerificationMeta(
+    'allocationStatus',
+  );
+  @override
+  late final GeneratedColumn<String> allocationStatus = GeneratedColumn<String>(
+    'allocation_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _allocationBasisMeta = const VerificationMeta(
+    'allocationBasis',
+  );
+  @override
+  late final GeneratedColumn<String> allocationBasis = GeneratedColumn<String>(
+    'allocation_basis',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paidFromMeta = const VerificationMeta(
+    'paidFrom',
+  );
+  @override
+  late final GeneratedColumn<String> paidFrom = GeneratedColumn<String>(
+    'paid_from',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    operationKey,
+    categoryId,
+    expenseDate,
+    periodLabel,
+    description,
+    totalBillCop4,
+    businessShareBps,
+    businessAmountCop4,
+    allocationStatus,
+    allocationBasis,
+    paidFrom,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'expenses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Expense> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('operation_key')) {
+      context.handle(
+        _operationKeyMeta,
+        operationKey.isAcceptableOrUnknown(
+          data['operation_key']!,
+          _operationKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationKeyMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('expense_date')) {
+      context.handle(
+        _expenseDateMeta,
+        expenseDate.isAcceptableOrUnknown(
+          data['expense_date']!,
+          _expenseDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_expenseDateMeta);
+    }
+    if (data.containsKey('period_label')) {
+      context.handle(
+        _periodLabelMeta,
+        periodLabel.isAcceptableOrUnknown(
+          data['period_label']!,
+          _periodLabelMeta,
+        ),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_descriptionMeta);
+    }
+    if (data.containsKey('total_bill_cop4')) {
+      context.handle(
+        _totalBillCop4Meta,
+        totalBillCop4.isAcceptableOrUnknown(
+          data['total_bill_cop4']!,
+          _totalBillCop4Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalBillCop4Meta);
+    }
+    if (data.containsKey('business_share_bps')) {
+      context.handle(
+        _businessShareBpsMeta,
+        businessShareBps.isAcceptableOrUnknown(
+          data['business_share_bps']!,
+          _businessShareBpsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('business_amount_cop4')) {
+      context.handle(
+        _businessAmountCop4Meta,
+        businessAmountCop4.isAcceptableOrUnknown(
+          data['business_amount_cop4']!,
+          _businessAmountCop4Meta,
+        ),
+      );
+    }
+    if (data.containsKey('allocation_status')) {
+      context.handle(
+        _allocationStatusMeta,
+        allocationStatus.isAcceptableOrUnknown(
+          data['allocation_status']!,
+          _allocationStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_allocationStatusMeta);
+    }
+    if (data.containsKey('allocation_basis')) {
+      context.handle(
+        _allocationBasisMeta,
+        allocationBasis.isAcceptableOrUnknown(
+          data['allocation_basis']!,
+          _allocationBasisMeta,
+        ),
+      );
+    }
+    if (data.containsKey('paid_from')) {
+      context.handle(
+        _paidFromMeta,
+        paidFrom.isAcceptableOrUnknown(data['paid_from']!, _paidFromMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paidFromMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Expense map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Expense(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      operationKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_key'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      expenseDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expense_date'],
+      )!,
+      periodLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period_label'],
+      ),
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      totalBillCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_bill_cop4'],
+      )!,
+      businessShareBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}business_share_bps'],
+      ),
+      businessAmountCop4: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}business_amount_cop4'],
+      ),
+      allocationStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}allocation_status'],
+      )!,
+      allocationBasis: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}allocation_basis'],
+      ),
+      paidFrom: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paid_from'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExpensesTable createAlias(String alias) {
+    return $ExpensesTable(attachedDatabase, alias);
+  }
+}
+
+class Expense extends DataClass implements Insertable<Expense> {
+  final String id;
+  final String operationKey;
+  final String categoryId;
+  final String expenseDate;
+  final String? periodLabel;
+  final String description;
+  final int totalBillCop4;
+  final int? businessShareBps;
+  final int? businessAmountCop4;
+  final String allocationStatus;
+  final String? allocationBasis;
+  final String paidFrom;
+  final String createdAt;
+  final String updatedAt;
+  const Expense({
+    required this.id,
+    required this.operationKey,
+    required this.categoryId,
+    required this.expenseDate,
+    this.periodLabel,
+    required this.description,
+    required this.totalBillCop4,
+    this.businessShareBps,
+    this.businessAmountCop4,
+    required this.allocationStatus,
+    this.allocationBasis,
+    required this.paidFrom,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['operation_key'] = Variable<String>(operationKey);
+    map['category_id'] = Variable<String>(categoryId);
+    map['expense_date'] = Variable<String>(expenseDate);
+    if (!nullToAbsent || periodLabel != null) {
+      map['period_label'] = Variable<String>(periodLabel);
+    }
+    map['description'] = Variable<String>(description);
+    map['total_bill_cop4'] = Variable<int>(totalBillCop4);
+    if (!nullToAbsent || businessShareBps != null) {
+      map['business_share_bps'] = Variable<int>(businessShareBps);
+    }
+    if (!nullToAbsent || businessAmountCop4 != null) {
+      map['business_amount_cop4'] = Variable<int>(businessAmountCop4);
+    }
+    map['allocation_status'] = Variable<String>(allocationStatus);
+    if (!nullToAbsent || allocationBasis != null) {
+      map['allocation_basis'] = Variable<String>(allocationBasis);
+    }
+    map['paid_from'] = Variable<String>(paidFrom);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  ExpensesCompanion toCompanion(bool nullToAbsent) {
+    return ExpensesCompanion(
+      id: Value(id),
+      operationKey: Value(operationKey),
+      categoryId: Value(categoryId),
+      expenseDate: Value(expenseDate),
+      periodLabel: periodLabel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodLabel),
+      description: Value(description),
+      totalBillCop4: Value(totalBillCop4),
+      businessShareBps: businessShareBps == null && nullToAbsent
+          ? const Value.absent()
+          : Value(businessShareBps),
+      businessAmountCop4: businessAmountCop4 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(businessAmountCop4),
+      allocationStatus: Value(allocationStatus),
+      allocationBasis: allocationBasis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(allocationBasis),
+      paidFrom: Value(paidFrom),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory Expense.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Expense(
+      id: serializer.fromJson<String>(json['id']),
+      operationKey: serializer.fromJson<String>(json['operationKey']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      expenseDate: serializer.fromJson<String>(json['expenseDate']),
+      periodLabel: serializer.fromJson<String?>(json['periodLabel']),
+      description: serializer.fromJson<String>(json['description']),
+      totalBillCop4: serializer.fromJson<int>(json['totalBillCop4']),
+      businessShareBps: serializer.fromJson<int?>(json['businessShareBps']),
+      businessAmountCop4: serializer.fromJson<int?>(json['businessAmountCop4']),
+      allocationStatus: serializer.fromJson<String>(json['allocationStatus']),
+      allocationBasis: serializer.fromJson<String?>(json['allocationBasis']),
+      paidFrom: serializer.fromJson<String>(json['paidFrom']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'operationKey': serializer.toJson<String>(operationKey),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'expenseDate': serializer.toJson<String>(expenseDate),
+      'periodLabel': serializer.toJson<String?>(periodLabel),
+      'description': serializer.toJson<String>(description),
+      'totalBillCop4': serializer.toJson<int>(totalBillCop4),
+      'businessShareBps': serializer.toJson<int?>(businessShareBps),
+      'businessAmountCop4': serializer.toJson<int?>(businessAmountCop4),
+      'allocationStatus': serializer.toJson<String>(allocationStatus),
+      'allocationBasis': serializer.toJson<String?>(allocationBasis),
+      'paidFrom': serializer.toJson<String>(paidFrom),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  Expense copyWith({
+    String? id,
+    String? operationKey,
+    String? categoryId,
+    String? expenseDate,
+    Value<String?> periodLabel = const Value.absent(),
+    String? description,
+    int? totalBillCop4,
+    Value<int?> businessShareBps = const Value.absent(),
+    Value<int?> businessAmountCop4 = const Value.absent(),
+    String? allocationStatus,
+    Value<String?> allocationBasis = const Value.absent(),
+    String? paidFrom,
+    String? createdAt,
+    String? updatedAt,
+  }) => Expense(
+    id: id ?? this.id,
+    operationKey: operationKey ?? this.operationKey,
+    categoryId: categoryId ?? this.categoryId,
+    expenseDate: expenseDate ?? this.expenseDate,
+    periodLabel: periodLabel.present ? periodLabel.value : this.periodLabel,
+    description: description ?? this.description,
+    totalBillCop4: totalBillCop4 ?? this.totalBillCop4,
+    businessShareBps: businessShareBps.present
+        ? businessShareBps.value
+        : this.businessShareBps,
+    businessAmountCop4: businessAmountCop4.present
+        ? businessAmountCop4.value
+        : this.businessAmountCop4,
+    allocationStatus: allocationStatus ?? this.allocationStatus,
+    allocationBasis: allocationBasis.present
+        ? allocationBasis.value
+        : this.allocationBasis,
+    paidFrom: paidFrom ?? this.paidFrom,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  Expense copyWithCompanion(ExpensesCompanion data) {
+    return Expense(
+      id: data.id.present ? data.id.value : this.id,
+      operationKey: data.operationKey.present
+          ? data.operationKey.value
+          : this.operationKey,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      expenseDate: data.expenseDate.present
+          ? data.expenseDate.value
+          : this.expenseDate,
+      periodLabel: data.periodLabel.present
+          ? data.periodLabel.value
+          : this.periodLabel,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      totalBillCop4: data.totalBillCop4.present
+          ? data.totalBillCop4.value
+          : this.totalBillCop4,
+      businessShareBps: data.businessShareBps.present
+          ? data.businessShareBps.value
+          : this.businessShareBps,
+      businessAmountCop4: data.businessAmountCop4.present
+          ? data.businessAmountCop4.value
+          : this.businessAmountCop4,
+      allocationStatus: data.allocationStatus.present
+          ? data.allocationStatus.value
+          : this.allocationStatus,
+      allocationBasis: data.allocationBasis.present
+          ? data.allocationBasis.value
+          : this.allocationBasis,
+      paidFrom: data.paidFrom.present ? data.paidFrom.value : this.paidFrom,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Expense(')
+          ..write('id: $id, ')
+          ..write('operationKey: $operationKey, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('expenseDate: $expenseDate, ')
+          ..write('periodLabel: $periodLabel, ')
+          ..write('description: $description, ')
+          ..write('totalBillCop4: $totalBillCop4, ')
+          ..write('businessShareBps: $businessShareBps, ')
+          ..write('businessAmountCop4: $businessAmountCop4, ')
+          ..write('allocationStatus: $allocationStatus, ')
+          ..write('allocationBasis: $allocationBasis, ')
+          ..write('paidFrom: $paidFrom, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    operationKey,
+    categoryId,
+    expenseDate,
+    periodLabel,
+    description,
+    totalBillCop4,
+    businessShareBps,
+    businessAmountCop4,
+    allocationStatus,
+    allocationBasis,
+    paidFrom,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Expense &&
+          other.id == this.id &&
+          other.operationKey == this.operationKey &&
+          other.categoryId == this.categoryId &&
+          other.expenseDate == this.expenseDate &&
+          other.periodLabel == this.periodLabel &&
+          other.description == this.description &&
+          other.totalBillCop4 == this.totalBillCop4 &&
+          other.businessShareBps == this.businessShareBps &&
+          other.businessAmountCop4 == this.businessAmountCop4 &&
+          other.allocationStatus == this.allocationStatus &&
+          other.allocationBasis == this.allocationBasis &&
+          other.paidFrom == this.paidFrom &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ExpensesCompanion extends UpdateCompanion<Expense> {
+  final Value<String> id;
+  final Value<String> operationKey;
+  final Value<String> categoryId;
+  final Value<String> expenseDate;
+  final Value<String?> periodLabel;
+  final Value<String> description;
+  final Value<int> totalBillCop4;
+  final Value<int?> businessShareBps;
+  final Value<int?> businessAmountCop4;
+  final Value<String> allocationStatus;
+  final Value<String?> allocationBasis;
+  final Value<String> paidFrom;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const ExpensesCompanion({
+    this.id = const Value.absent(),
+    this.operationKey = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.expenseDate = const Value.absent(),
+    this.periodLabel = const Value.absent(),
+    this.description = const Value.absent(),
+    this.totalBillCop4 = const Value.absent(),
+    this.businessShareBps = const Value.absent(),
+    this.businessAmountCop4 = const Value.absent(),
+    this.allocationStatus = const Value.absent(),
+    this.allocationBasis = const Value.absent(),
+    this.paidFrom = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpensesCompanion.insert({
+    required String id,
+    required String operationKey,
+    required String categoryId,
+    required String expenseDate,
+    this.periodLabel = const Value.absent(),
+    required String description,
+    required int totalBillCop4,
+    this.businessShareBps = const Value.absent(),
+    this.businessAmountCop4 = const Value.absent(),
+    required String allocationStatus,
+    this.allocationBasis = const Value.absent(),
+    required String paidFrom,
+    required String createdAt,
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       operationKey = Value(operationKey),
+       categoryId = Value(categoryId),
+       expenseDate = Value(expenseDate),
+       description = Value(description),
+       totalBillCop4 = Value(totalBillCop4),
+       allocationStatus = Value(allocationStatus),
+       paidFrom = Value(paidFrom),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<Expense> custom({
+    Expression<String>? id,
+    Expression<String>? operationKey,
+    Expression<String>? categoryId,
+    Expression<String>? expenseDate,
+    Expression<String>? periodLabel,
+    Expression<String>? description,
+    Expression<int>? totalBillCop4,
+    Expression<int>? businessShareBps,
+    Expression<int>? businessAmountCop4,
+    Expression<String>? allocationStatus,
+    Expression<String>? allocationBasis,
+    Expression<String>? paidFrom,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (operationKey != null) 'operation_key': operationKey,
+      if (categoryId != null) 'category_id': categoryId,
+      if (expenseDate != null) 'expense_date': expenseDate,
+      if (periodLabel != null) 'period_label': periodLabel,
+      if (description != null) 'description': description,
+      if (totalBillCop4 != null) 'total_bill_cop4': totalBillCop4,
+      if (businessShareBps != null) 'business_share_bps': businessShareBps,
+      if (businessAmountCop4 != null)
+        'business_amount_cop4': businessAmountCop4,
+      if (allocationStatus != null) 'allocation_status': allocationStatus,
+      if (allocationBasis != null) 'allocation_basis': allocationBasis,
+      if (paidFrom != null) 'paid_from': paidFrom,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpensesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? operationKey,
+    Value<String>? categoryId,
+    Value<String>? expenseDate,
+    Value<String?>? periodLabel,
+    Value<String>? description,
+    Value<int>? totalBillCop4,
+    Value<int?>? businessShareBps,
+    Value<int?>? businessAmountCop4,
+    Value<String>? allocationStatus,
+    Value<String?>? allocationBasis,
+    Value<String>? paidFrom,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ExpensesCompanion(
+      id: id ?? this.id,
+      operationKey: operationKey ?? this.operationKey,
+      categoryId: categoryId ?? this.categoryId,
+      expenseDate: expenseDate ?? this.expenseDate,
+      periodLabel: periodLabel ?? this.periodLabel,
+      description: description ?? this.description,
+      totalBillCop4: totalBillCop4 ?? this.totalBillCop4,
+      businessShareBps: businessShareBps ?? this.businessShareBps,
+      businessAmountCop4: businessAmountCop4 ?? this.businessAmountCop4,
+      allocationStatus: allocationStatus ?? this.allocationStatus,
+      allocationBasis: allocationBasis ?? this.allocationBasis,
+      paidFrom: paidFrom ?? this.paidFrom,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (operationKey.present) {
+      map['operation_key'] = Variable<String>(operationKey.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (expenseDate.present) {
+      map['expense_date'] = Variable<String>(expenseDate.value);
+    }
+    if (periodLabel.present) {
+      map['period_label'] = Variable<String>(periodLabel.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (totalBillCop4.present) {
+      map['total_bill_cop4'] = Variable<int>(totalBillCop4.value);
+    }
+    if (businessShareBps.present) {
+      map['business_share_bps'] = Variable<int>(businessShareBps.value);
+    }
+    if (businessAmountCop4.present) {
+      map['business_amount_cop4'] = Variable<int>(businessAmountCop4.value);
+    }
+    if (allocationStatus.present) {
+      map['allocation_status'] = Variable<String>(allocationStatus.value);
+    }
+    if (allocationBasis.present) {
+      map['allocation_basis'] = Variable<String>(allocationBasis.value);
+    }
+    if (paidFrom.present) {
+      map['paid_from'] = Variable<String>(paidFrom.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpensesCompanion(')
+          ..write('id: $id, ')
+          ..write('operationKey: $operationKey, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('expenseDate: $expenseDate, ')
+          ..write('periodLabel: $periodLabel, ')
+          ..write('description: $description, ')
+          ..write('totalBillCop4: $totalBillCop4, ')
+          ..write('businessShareBps: $businessShareBps, ')
+          ..write('businessAmountCop4: $businessAmountCop4, ')
+          ..write('allocationStatus: $allocationStatus, ')
+          ..write('allocationBasis: $allocationBasis, ')
+          ..write('paidFrom: $paidFrom, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -12958,6 +14306,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $DailyClosuresTable dailyClosures = $DailyClosuresTable(this);
+  late final $ExpenseCategoriesTable expenseCategories =
+      $ExpenseCategoriesTable(this);
+  late final $ExpensesTable expenses = $ExpensesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12982,6 +14333,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     saleReturns,
     saleReturnItems,
     dailyClosures,
+    expenseCategories,
+    expenses,
   ];
 }
 
@@ -22942,6 +24295,869 @@ typedef $$DailyClosuresTableProcessedTableManager =
       DailyClosure,
       PrefetchHooks Function({bool previousClosureId})
     >;
+typedef $$ExpenseCategoriesTableCreateCompanionBuilder =
+    ExpenseCategoriesCompanion Function({
+      required String id,
+      required String name,
+      Value<bool> isSharedByDefault,
+      Value<int?> defaultBusinessShareBps,
+      Value<bool> isActive,
+      required String createdAt,
+      required String updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ExpenseCategoriesTableUpdateCompanionBuilder =
+    ExpenseCategoriesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<bool> isSharedByDefault,
+      Value<int?> defaultBusinessShareBps,
+      Value<bool> isActive,
+      Value<String> createdAt,
+      Value<String> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$ExpenseCategoriesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ExpenseCategoriesTable,
+          ExpenseCategory
+        > {
+  $$ExpenseCategoriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$ExpensesTable, List<Expense>> _expensesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.expenses,
+    aliasName: 'expense_categories__id__expenses__category_id',
+  );
+
+  $$ExpensesTableProcessedTableManager get expensesRefs {
+    final manager = $$ExpensesTableTableManager(
+      $_db,
+      $_db.expenses,
+    ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_expensesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ExpenseCategoriesTableFilterComposer
+    extends Composer<_$AppDatabase, $ExpenseCategoriesTable> {
+  $$ExpenseCategoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isSharedByDefault => $composableBuilder(
+    column: $table.isSharedByDefault,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get defaultBusinessShareBps => $composableBuilder(
+    column: $table.defaultBusinessShareBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> expensesRefs(
+    Expression<bool> Function($$ExpensesTableFilterComposer f) f,
+  ) {
+    final $$ExpensesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ExpenseCategoriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExpenseCategoriesTable> {
+  $$ExpenseCategoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isSharedByDefault => $composableBuilder(
+    column: $table.isSharedByDefault,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get defaultBusinessShareBps => $composableBuilder(
+    column: $table.defaultBusinessShareBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExpenseCategoriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExpenseCategoriesTable> {
+  $$ExpenseCategoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSharedByDefault => $composableBuilder(
+    column: $table.isSharedByDefault,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get defaultBusinessShareBps => $composableBuilder(
+    column: $table.defaultBusinessShareBps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> expensesRefs<T extends Object>(
+    Expression<T> Function($$ExpensesTableAnnotationComposer a) f,
+  ) {
+    final $$ExpensesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ExpenseCategoriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExpenseCategoriesTable,
+          ExpenseCategory,
+          $$ExpenseCategoriesTableFilterComposer,
+          $$ExpenseCategoriesTableOrderingComposer,
+          $$ExpenseCategoriesTableAnnotationComposer,
+          $$ExpenseCategoriesTableCreateCompanionBuilder,
+          $$ExpenseCategoriesTableUpdateCompanionBuilder,
+          (ExpenseCategory, $$ExpenseCategoriesTableReferences),
+          ExpenseCategory,
+          PrefetchHooks Function({bool expensesRefs})
+        > {
+  $$ExpenseCategoriesTableTableManager(
+    _$AppDatabase db,
+    $ExpenseCategoriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExpenseCategoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExpenseCategoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExpenseCategoriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<bool> isSharedByDefault = const Value.absent(),
+                Value<int?> defaultBusinessShareBps = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpenseCategoriesCompanion(
+                id: id,
+                name: name,
+                isSharedByDefault: isSharedByDefault,
+                defaultBusinessShareBps: defaultBusinessShareBps,
+                isActive: isActive,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<bool> isSharedByDefault = const Value.absent(),
+                Value<int?> defaultBusinessShareBps = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                required String createdAt,
+                required String updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ExpenseCategoriesCompanion.insert(
+                id: id,
+                name: name,
+                isSharedByDefault: isSharedByDefault,
+                defaultBusinessShareBps: defaultBusinessShareBps,
+                isActive: isActive,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExpenseCategoriesTable, ExpenseCategory>(table),
+                  $$ExpenseCategoriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({expensesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (expensesRefs) db.expenses],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (expensesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ExpenseCategory,
+                      $ExpenseCategoriesTable,
+                      Expense,
+                      $ExpensesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ExpenseCategoriesTableReferences
+                          ._expensesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ExpenseCategoriesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).expensesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'category_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ExpenseCategoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExpenseCategoriesTable,
+      ExpenseCategory,
+      $$ExpenseCategoriesTableFilterComposer,
+      $$ExpenseCategoriesTableOrderingComposer,
+      $$ExpenseCategoriesTableAnnotationComposer,
+      $$ExpenseCategoriesTableCreateCompanionBuilder,
+      $$ExpenseCategoriesTableUpdateCompanionBuilder,
+      (ExpenseCategory, $$ExpenseCategoriesTableReferences),
+      ExpenseCategory,
+      PrefetchHooks Function({bool expensesRefs})
+    >;
+typedef $$ExpensesTableCreateCompanionBuilder = ExpensesCompanion Function({
+  required String id,
+  required String operationKey,
+  required String categoryId,
+  required String expenseDate,
+  Value<String?> periodLabel,
+  required String description,
+  required int totalBillCop4,
+  Value<int?> businessShareBps,
+  Value<int?> businessAmountCop4,
+  required String allocationStatus,
+  Value<String?> allocationBasis,
+  required String paidFrom,
+  required String createdAt,
+  required String updatedAt,
+  Value<int> rowid,
+});
+typedef $$ExpensesTableUpdateCompanionBuilder = ExpensesCompanion Function({
+  Value<String> id,
+  Value<String> operationKey,
+  Value<String> categoryId,
+  Value<String> expenseDate,
+  Value<String?> periodLabel,
+  Value<String> description,
+  Value<int> totalBillCop4,
+  Value<int?> businessShareBps,
+  Value<int?> businessAmountCop4,
+  Value<String> allocationStatus,
+  Value<String?> allocationBasis,
+  Value<String> paidFrom,
+  Value<String> createdAt,
+  Value<String> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$ExpensesTableReferences
+    extends BaseReferences<_$AppDatabase, $ExpensesTable, Expense> {
+  $$ExpensesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ExpenseCategoriesTable _categoryIdTable(_$AppDatabase db) => db
+      .expenseCategories
+      .createAlias('expenses__category_id__expense_categories__id');
+
+  $$ExpenseCategoriesTableProcessedTableManager get categoryId {
+    final $_column = $_itemColumn<String>('category_id')!;
+
+    final manager = $$ExpenseCategoriesTableTableManager(
+      $_db,
+      $_db.expenseCategories,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExpensesTableFilterComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationKey => $composableBuilder(
+    column: $table.operationKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expenseDate => $composableBuilder(
+    column: $table.expenseDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get periodLabel => $composableBuilder(
+    column: $table.periodLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalBillCop4 => $composableBuilder(
+    column: $table.totalBillCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get businessShareBps => $composableBuilder(
+    column: $table.businessShareBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get businessAmountCop4 => $composableBuilder(
+    column: $table.businessAmountCop4,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get allocationStatus => $composableBuilder(
+    column: $table.allocationStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get allocationBasis => $composableBuilder(
+    column: $table.allocationBasis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paidFrom => $composableBuilder(
+    column: $table.paidFrom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ExpenseCategoriesTableFilterComposer get categoryId {
+    final $$ExpenseCategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.expenseCategories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpenseCategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenseCategories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExpensesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationKey => $composableBuilder(
+    column: $table.operationKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expenseDate => $composableBuilder(
+    column: $table.expenseDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get periodLabel => $composableBuilder(
+    column: $table.periodLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalBillCop4 => $composableBuilder(
+    column: $table.totalBillCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get businessShareBps => $composableBuilder(
+    column: $table.businessShareBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get businessAmountCop4 => $composableBuilder(
+    column: $table.businessAmountCop4,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get allocationStatus => $composableBuilder(
+    column: $table.allocationStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get allocationBasis => $composableBuilder(
+    column: $table.allocationBasis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paidFrom => $composableBuilder(
+    column: $table.paidFrom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ExpenseCategoriesTableOrderingComposer get categoryId {
+    final $$ExpenseCategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.expenseCategories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpenseCategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.expenseCategories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExpensesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get operationKey => $composableBuilder(
+    column: $table.operationKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get expenseDate => $composableBuilder(
+    column: $table.expenseDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get periodLabel => $composableBuilder(
+    column: $table.periodLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalBillCop4 => $composableBuilder(
+    column: $table.totalBillCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get businessShareBps => $composableBuilder(
+    column: $table.businessShareBps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get businessAmountCop4 => $composableBuilder(
+    column: $table.businessAmountCop4,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get allocationStatus => $composableBuilder(
+    column: $table.allocationStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get allocationBasis => $composableBuilder(
+    column: $table.allocationBasis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paidFrom =>
+      $composableBuilder(column: $table.paidFrom, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$ExpenseCategoriesTableAnnotationComposer get categoryId {
+    final $$ExpenseCategoriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.categoryId,
+          referencedTable: $db.expenseCategories,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExpenseCategoriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.expenseCategories,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$ExpensesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExpensesTable,
+          Expense,
+          $$ExpensesTableFilterComposer,
+          $$ExpensesTableOrderingComposer,
+          $$ExpensesTableAnnotationComposer,
+          $$ExpensesTableCreateCompanionBuilder,
+          $$ExpensesTableUpdateCompanionBuilder,
+          (Expense, $$ExpensesTableReferences),
+          Expense,
+          PrefetchHooks Function({bool categoryId})
+        > {
+  $$ExpensesTableTableManager(_$AppDatabase db, $ExpensesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExpensesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExpensesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExpensesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> operationKey = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<String> expenseDate = const Value.absent(),
+                Value<String?> periodLabel = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<int> totalBillCop4 = const Value.absent(),
+                Value<int?> businessShareBps = const Value.absent(),
+                Value<int?> businessAmountCop4 = const Value.absent(),
+                Value<String> allocationStatus = const Value.absent(),
+                Value<String?> allocationBasis = const Value.absent(),
+                Value<String> paidFrom = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensesCompanion(
+                id: id,
+                operationKey: operationKey,
+                categoryId: categoryId,
+                expenseDate: expenseDate,
+                periodLabel: periodLabel,
+                description: description,
+                totalBillCop4: totalBillCop4,
+                businessShareBps: businessShareBps,
+                businessAmountCop4: businessAmountCop4,
+                allocationStatus: allocationStatus,
+                allocationBasis: allocationBasis,
+                paidFrom: paidFrom,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String operationKey,
+                required String categoryId,
+                required String expenseDate,
+                Value<String?> periodLabel = const Value.absent(),
+                required String description,
+                required int totalBillCop4,
+                Value<int?> businessShareBps = const Value.absent(),
+                Value<int?> businessAmountCop4 = const Value.absent(),
+                required String allocationStatus,
+                Value<String?> allocationBasis = const Value.absent(),
+                required String paidFrom,
+                required String createdAt,
+                required String updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensesCompanion.insert(
+                id: id,
+                operationKey: operationKey,
+                categoryId: categoryId,
+                expenseDate: expenseDate,
+                periodLabel: periodLabel,
+                description: description,
+                totalBillCop4: totalBillCop4,
+                businessShareBps: businessShareBps,
+                businessAmountCop4: businessAmountCop4,
+                allocationStatus: allocationStatus,
+                allocationBasis: allocationBasis,
+                paidFrom: paidFrom,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExpensesTable, Expense>(table),
+                  $$ExpensesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({categoryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (categoryId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.categoryId,
+                        referencedTable: $$ExpensesTableReferences
+                            ._categoryIdTable(db),
+                        referencedColumn: $$ExpensesTableReferences
+                            ._categoryIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ExpensesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExpensesTable,
+      Expense,
+      $$ExpensesTableFilterComposer,
+      $$ExpensesTableOrderingComposer,
+      $$ExpensesTableAnnotationComposer,
+      $$ExpensesTableCreateCompanionBuilder,
+      $$ExpensesTableUpdateCompanionBuilder,
+      (Expense, $$ExpensesTableReferences),
+      Expense,
+      PrefetchHooks Function({bool categoryId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -22984,4 +25200,8 @@ class $AppDatabaseManager {
       $$SaleReturnItemsTableTableManager(_db, _db.saleReturnItems);
   $$DailyClosuresTableTableManager get dailyClosures =>
       $$DailyClosuresTableTableManager(_db, _db.dailyClosures);
+  $$ExpenseCategoriesTableTableManager get expenseCategories =>
+      $$ExpenseCategoriesTableTableManager(_db, _db.expenseCategories);
+  $$ExpensesTableTableManager get expenses =>
+      $$ExpensesTableTableManager(_db, _db.expenses);
 }

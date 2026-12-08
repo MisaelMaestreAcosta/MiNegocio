@@ -360,4 +360,83 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get closureStatusDiscrepancy => 'Discrepancia por revisar';
+
+  @override
+  String get expensesSubtitle =>
+      'Gastos del negocio y recibos compartidos con vivienda · Valores en COP';
+
+  @override
+  String get actionExpenseCategories => 'Categorías';
+
+  @override
+  String get actionRegisterExpense => 'Registrar gasto';
+
+  @override
+  String get kpiMonthExpenses => 'Gastos del negocio (mes)';
+
+  @override
+  String get kpiSharedExpenses => 'Porción compartidos';
+
+  @override
+  String get kpiPendingAllocation => 'Pendientes de reparto';
+
+  @override
+  String get expensesTableTitle => 'Gastos registrados';
+
+  @override
+  String get expensesTableSubtitle =>
+      'Ordenados del más reciente al más antiguo.';
+
+  @override
+  String get seeProfitEffectLink => 'Ver efecto en la ganancia';
+
+  @override
+  String get emptyExpensesMessage =>
+      'Aún no hay gastos registrados para este mes.';
+
+  @override
+  String get cashSubtitle =>
+      'Control de efectivo en gaveta y conciliación de Nequi · Valores en COP';
+
+  @override
+  String get cashTabDrawer => 'Efectivo en caja';
+
+  @override
+  String get cashTabNequi => 'Nequi personal y negocio';
+
+  @override
+  String get actionCashFloatOrContribution => 'Base / Aporte';
+
+  @override
+  String get actionOwnerWithdrawal => 'Retiro';
+
+  @override
+  String get actionTransferBetweenAccounts => 'Traslado Caja ↔ Nequi';
+
+  @override
+  String get actionRecordNequiMovement => 'Registrar movimiento Nequi';
+
+  @override
+  String get kpiExpectedCash => 'Efectivo esperado';
+
+  @override
+  String get kpiCashIn => 'Entradas de efectivo';
+
+  @override
+  String get kpiCashOut => 'Salidas de efectivo';
+
+  @override
+  String get cashMovementsTitle => 'Movimientos de efectivo';
+
+  @override
+  String get seeCounterSalesLink => 'Ver ventas del mostrador';
+
+  @override
+  String get kpiNequiCommercialSales => 'Cobros comerciales Nequi';
+
+  @override
+  String get kpiNequiBusinessOutflows => 'Salidas negocio Nequi';
+
+  @override
+  String get kpiNequiPendingReview => 'Pendientes por revisar';
 }

@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mi_negocio/app/app_shell.dart';
 import 'package:mi_negocio/core/widgets/module_placeholder_page.dart';
+import 'package:mi_negocio/features/finance/presentation/cash_page.dart';
+import 'package:mi_negocio/features/finance/presentation/expenses_page.dart';
 import 'package:mi_negocio/features/home/presentation/home_page.dart';
 import 'package:mi_negocio/features/inventory/presentation/inventory_page.dart';
 import 'package:mi_negocio/features/purchases/presentation/purchases_page.dart';
@@ -33,10 +35,7 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: '/expenses',
-            builder: (context, state) => ModulePlaceholderPage(
-              title: AppLocalizations.of(context)!.navExpenses,
-              icon: Icons.credit_card_outlined,
-            ),
+            builder: (context, state) => const ExpensesPage(),
           ),
           GoRoute(
             path: '/profit-loss',
@@ -47,10 +46,7 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: '/cash',
-            builder: (context, state) => ModulePlaceholderPage(
-              title: AppLocalizations.of(context)!.navCash,
-              icon: Icons.point_of_sale_outlined,
-            ),
+            builder: (context, state) => const CashPage(),
           ),
           GoRoute(
             path: '/orders',
