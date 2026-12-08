@@ -6,6 +6,8 @@ import 'package:mi_negocio/app/app.dart';
 import 'package:mi_negocio/core/database/app_database.dart';
 import 'package:mi_negocio/features/daily_closure/application/daily_closure_providers.dart';
 import 'package:mi_negocio/features/daily_closure/domain/daily_closure_calculator.dart';
+import 'package:mi_negocio/features/finance/application/finance_providers.dart';
+import 'package:mi_negocio/features/finance/domain/finance_models.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/domain/inventory_models.dart';
 import 'package:mi_negocio/features/purchases/application/purchases_providers.dart';
@@ -108,6 +110,38 @@ void main() {
           dailyReconciliationProvider.overrideWith(
             (ref, date) => Stream.value(sampleReconciliation),
           ),
+          expensesForSelectedMonthProvider.overrideWith(
+            (ref) => Stream.value(const <ExpenseSummary>[]),
+          ),
+          expenseCategoriesProvider.overrideWith(
+            (ref) => Stream.value(const <ExpenseCategory>[]),
+          ),
+          cashDrawerSummaryProvider.overrideWith(
+            (ref) => Stream.value(
+              CashDrawerSummary(
+                date: formatIsoDate(DateTime.now()),
+                expectedCashCop4: 0,
+                openingFloatCop4: 0,
+                salesCashInCop4: 0,
+                otherCashInCop4: 0,
+                cashOutCop4: 0,
+                movements: const [],
+              ),
+            ),
+          ),
+          nequiLedgerSummaryProvider.overrideWith(
+            (ref) => Stream.value(
+              NequiLedgerSummary(
+                date: formatIsoDate(DateTime.now()),
+                businessSalesInCop4: 0,
+                businessOutflowsCop4: 0,
+                ownerFundsNetCop4: 0,
+                pendingClassificationCount: 0,
+                personalExcludedCount: 0,
+                movements: const [],
+              ),
+            ),
+          ),
         ],
         child: const MiNegocioApp(),
       ),
@@ -148,5 +182,18 @@ void main() {
     expect(find.text('Ventas del día'), findsNWidgets(2));
     expect(find.text('Conciliación del día'), findsOneWidget);
     expect(find.text('Servicios'), findsOneWidget);
+
+    await tester.tap(find.text('Gastos').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Gastos registrados'), findsOneWidget);
+    expect(find.text('Registrar gasto'), findsOneWidget);
+
+    await tester.tap(find.text('Caja').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Movimientos de efectivo'), findsOneWidget);
+
+    await tester.tap(find.text('Nequi personal y negocio'));
+    await tester.pumpAndSettle();
+    expect(find.text('Movimientos de Nequi'), findsOneWidget);
   });
 }
