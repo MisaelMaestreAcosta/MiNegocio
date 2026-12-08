@@ -762,6 +762,156 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Discrepancia por revisar'**
   String get closureStatusDiscrepancy;
+
+  /// No description provided for @expensesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos del negocio y recibos compartidos con vivienda · Valores en COP'**
+  String get expensesSubtitle;
+
+  /// No description provided for @actionExpenseCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Categorías'**
+  String get actionExpenseCategories;
+
+  /// No description provided for @actionRegisterExpense.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar gasto'**
+  String get actionRegisterExpense;
+
+  /// No description provided for @kpiMonthExpenses.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos del negocio (mes)'**
+  String get kpiMonthExpenses;
+
+  /// No description provided for @kpiSharedExpenses.
+  ///
+  /// In es, this message translates to:
+  /// **'Porción compartidos'**
+  String get kpiSharedExpenses;
+
+  /// No description provided for @kpiPendingAllocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes de reparto'**
+  String get kpiPendingAllocation;
+
+  /// No description provided for @expensesTableTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos registrados'**
+  String get expensesTableTitle;
+
+  /// No description provided for @expensesTableSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenados del más reciente al más antiguo.'**
+  String get expensesTableSubtitle;
+
+  /// No description provided for @seeProfitEffectLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver efecto en la ganancia'**
+  String get seeProfitEffectLink;
+
+  /// No description provided for @emptyExpensesMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay gastos registrados para este mes.'**
+  String get emptyExpensesMessage;
+
+  /// No description provided for @cashSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Control de efectivo en gaveta y conciliación de Nequi · Valores en COP'**
+  String get cashSubtitle;
+
+  /// No description provided for @cashTabDrawer.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo en caja'**
+  String get cashTabDrawer;
+
+  /// No description provided for @cashTabNequi.
+  ///
+  /// In es, this message translates to:
+  /// **'Nequi personal y negocio'**
+  String get cashTabNequi;
+
+  /// No description provided for @actionCashFloatOrContribution.
+  ///
+  /// In es, this message translates to:
+  /// **'Base / Aporte'**
+  String get actionCashFloatOrContribution;
+
+  /// No description provided for @actionOwnerWithdrawal.
+  ///
+  /// In es, this message translates to:
+  /// **'Retiro'**
+  String get actionOwnerWithdrawal;
+
+  /// No description provided for @actionTransferBetweenAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Traslado Caja ↔ Nequi'**
+  String get actionTransferBetweenAccounts;
+
+  /// No description provided for @actionRecordNequiMovement.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar movimiento Nequi'**
+  String get actionRecordNequiMovement;
+
+  /// No description provided for @kpiExpectedCash.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo esperado'**
+  String get kpiExpectedCash;
+
+  /// No description provided for @kpiCashIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Entradas de efectivo'**
+  String get kpiCashIn;
+
+  /// No description provided for @kpiCashOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Salidas de efectivo'**
+  String get kpiCashOut;
+
+  /// No description provided for @cashMovementsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos de efectivo'**
+  String get cashMovementsTitle;
+
+  /// No description provided for @seeCounterSalesLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver ventas del mostrador'**
+  String get seeCounterSalesLink;
+
+  /// No description provided for @kpiNequiCommercialSales.
+  ///
+  /// In es, this message translates to:
+  /// **'Cobros comerciales Nequi'**
+  String get kpiNequiCommercialSales;
+
+  /// No description provided for @kpiNequiBusinessOutflows.
+  ///
+  /// In es, this message translates to:
+  /// **'Salidas negocio Nequi'**
+  String get kpiNequiBusinessOutflows;
+
+  /// No description provided for @kpiNequiPendingReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes por revisar'**
+  String get kpiNequiPendingReview;
 }
 
 class _AppLocalizationsDelegate
