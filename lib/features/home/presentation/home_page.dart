@@ -6,6 +6,7 @@ import 'package:mi_negocio/features/daily_closure/application/daily_closure_prov
 import 'package:mi_negocio/features/daily_closure/presentation/daily_closure_banner.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/presentation/price_simulator_dialog.dart';
+import 'package:mi_negocio/features/orders/application/orders_providers.dart';
 import 'package:mi_negocio/l10n/app_localizations.dart';
 
 /// Home dashboard aligned with the Figma desktop layout and instant margin lookup (CA01).
@@ -31,6 +32,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final lowStockCount = ref.watch(lowStockCountProvider).valueOrNull ?? 0;
+    final pendingOrdersCount =
+        ref.watch(pendingOrdersCountProvider).valueOrNull ?? 0;
     final quickProductsAsync = ref.watch(homeQuickLookupProductsProvider);
     final todayClosure = ref.watch(todayReconciliationProvider).valueOrNull;
 
@@ -112,7 +115,27 @@ class _HomePageState extends ConsumerState<HomePage> {
           const SizedBox(height: 22),
           if (todayClosure != null) ...[
             DailyClosureBanner(reconciliation: todayClosure),
-            const SizedBox(height: 22),
+            const SizedBox(height: 16),
+          ],
+          if (pendingOrdersCount > 0) ...[
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.assignment_outlined),
+                title: Text(l10n.homePendingOrdersTitle),
+                subtitle: Text(
+                  pendingOrdersCount == 1
+                      ? '1 encargo de WhatsApp por preparar o entregar'
+                      : '$pendingOrdersCount encargos de WhatsApp por preparar o entregar',
+                ),
+                trailing: TextButton.icon(
+                  onPressed: () => context.go('/orders'),
+                  icon: const Icon(Icons.arrow_forward, size: 16),
+                  iconAlignment: IconAlignment.end,
+                  label: Text(l10n.homeReviewOrdersAction),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
           ],
 
           // Instant counter profitability lookup card (prioridad #1 P136 / CA01)

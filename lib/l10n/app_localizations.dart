@@ -912,6 +912,120 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pendientes por revisar'**
   String get kpiNequiPendingReview;
+
+  /// No description provided for @ordersSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargos personalizados por WhatsApp y solicitudes de surtido · Valores en COP'**
+  String get ordersSubtitle;
+
+  /// No description provided for @ordersTabCustomJobs.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargos WhatsApp'**
+  String get ordersTabCustomJobs;
+
+  /// No description provided for @ordersTabProductRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes de surtido'**
+  String get ordersTabProductRequests;
+
+  /// No description provided for @actionNewOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo encargo'**
+  String get actionNewOrder;
+
+  /// No description provided for @actionNewProductRequest.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva solicitud'**
+  String get actionNewProductRequest;
+
+  /// No description provided for @kpiPendingOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargos pendientes'**
+  String get kpiPendingOrders;
+
+  /// No description provided for @kpiReadyOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Listos por entregar'**
+  String get kpiReadyOrders;
+
+  /// No description provided for @kpiDueTodayOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Para entregar hoy'**
+  String get kpiDueTodayOrders;
+
+  /// No description provided for @kpiActiveRequests.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitudes activas'**
+  String get kpiActiveRequests;
+
+  /// No description provided for @ordersSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por cliente, teléfono o descripción...'**
+  String get ordersSearchHint;
+
+  /// No description provided for @emptyOrdersMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay encargos registrados. Usa «Nuevo encargo» para anotar trabajos de WhatsApp.'**
+  String get emptyOrdersMessage;
+
+  /// No description provided for @emptyRequestsMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay solicitudes de surtido anotadas. Registra aquí lo que pidan los clientes.'**
+  String get emptyRequestsMessage;
+
+  /// No description provided for @actionDeliverAndCharge.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregar y cobrar'**
+  String get actionDeliverAndCharge;
+
+  /// No description provided for @actionMarkReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar listo'**
+  String get actionMarkReady;
+
+  /// No description provided for @actionReopenOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a pendiente'**
+  String get actionReopenOrder;
+
+  /// No description provided for @actionCancelOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get actionCancelOrder;
+
+  /// No description provided for @actionSendToShoppingList.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar a lista de compras'**
+  String get actionSendToShoppingList;
+
+  /// No description provided for @homePendingOrdersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargos por entregar'**
+  String get homePendingOrdersTitle;
+
+  /// No description provided for @homeReviewOrdersAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver encargos'**
+  String get homeReviewOrdersAction;
 }
 
 class _AppLocalizationsDelegate
