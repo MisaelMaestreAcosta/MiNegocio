@@ -10,6 +10,8 @@ import 'package:mi_negocio/features/finance/application/finance_providers.dart';
 import 'package:mi_negocio/features/finance/domain/finance_models.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
 import 'package:mi_negocio/features/inventory/domain/inventory_models.dart';
+import 'package:mi_negocio/features/orders/application/orders_providers.dart';
+import 'package:mi_negocio/features/orders/domain/order_models.dart';
 import 'package:mi_negocio/features/purchases/application/purchases_providers.dart';
 import 'package:mi_negocio/features/purchases/domain/purchase_models.dart';
 import 'package:mi_negocio/features/sales/application/sales_providers.dart';
@@ -142,6 +144,34 @@ void main() {
               ),
             ),
           ),
+          pendingOrdersCountProvider.overrideWith((ref) => Stream.value(1)),
+          allOrdersProvider.overrideWith(
+            (ref) => Stream.value([
+              const OrderSummary(
+                id: 'ord-1',
+                operationKey: 'op-ord-1',
+                orderKind: OrderKind.customJob,
+                customerName: 'Ana López',
+                contactRef: '3001234567',
+                description: 'Anillado de guía escolar',
+                dueDate: '2026-12-10',
+                agreedPriceCop4: 150000000,
+                status: OrderStatus.pending,
+                createdAt: '2026-12-09T00:00:00Z',
+                updatedAt: '2026-12-09T00:00:00Z',
+              ),
+              const OrderSummary(
+                id: 'req-1',
+                operationKey: 'op-req-1',
+                orderKind: OrderKind.productRequest,
+                customerName: 'Pedro Ruiz',
+                description: 'Resma papel carta',
+                status: OrderStatus.pending,
+                createdAt: '2026-12-09T00:00:00Z',
+                updatedAt: '2026-12-09T00:00:00Z',
+              ),
+            ]),
+          ),
         ],
         child: const MiNegocioApp(),
       ),
@@ -153,6 +183,7 @@ void main() {
     expect(find.text('1 producto'), findsOneWidget);
     expect(find.text('Consulta rápida de precios y ganancia'), findsOneWidget);
     expect(find.text('Conciliación del día'), findsOneWidget);
+    expect(find.text('Encargos por entregar'), findsOneWidget);
     expect(find.text('Borrador escolar · Blanco'), findsOneWidget);
     expect(find.text('Modo local'), findsOneWidget);
 
@@ -195,5 +226,15 @@ void main() {
     await tester.tap(find.text('Nequi personal y negocio'));
     await tester.pumpAndSettle();
     expect(find.text('Movimientos de Nequi'), findsOneWidget);
+
+    await tester.tap(find.text('Encargos').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Anillado de guía escolar'), findsOneWidget);
+    expect(find.text('Nuevo encargo'), findsOneWidget);
+
+    await tester.tap(find.textContaining('Solicitudes de surtido'));
+    await tester.pumpAndSettle();
+    expect(find.text('Resma papel carta'), findsOneWidget);
+    expect(find.text('Enviar a lista de compras'), findsOneWidget);
   });
 }
