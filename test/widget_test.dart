@@ -6,6 +6,7 @@ import 'package:mi_negocio/app/app.dart';
 import 'package:mi_negocio/core/database/app_database.dart';
 import 'package:mi_negocio/features/daily_closure/application/daily_closure_providers.dart';
 import 'package:mi_negocio/features/daily_closure/domain/daily_closure_calculator.dart';
+import 'package:mi_negocio/features/daily_closure/domain/daily_closure_models.dart';
 import 'package:mi_negocio/features/finance/application/finance_providers.dart';
 import 'package:mi_negocio/features/finance/domain/finance_models.dart';
 import 'package:mi_negocio/features/inventory/application/inventory_providers.dart';
@@ -14,6 +15,8 @@ import 'package:mi_negocio/features/orders/application/orders_providers.dart';
 import 'package:mi_negocio/features/orders/domain/order_models.dart';
 import 'package:mi_negocio/features/purchases/application/purchases_providers.dart';
 import 'package:mi_negocio/features/purchases/domain/purchase_models.dart';
+import 'package:mi_negocio/features/reports/application/reports_providers.dart';
+import 'package:mi_negocio/features/reports/domain/report_models.dart';
 import 'package:mi_negocio/features/sales/application/sales_providers.dart';
 import 'package:mi_negocio/features/sales/domain/sale_models.dart';
 
@@ -172,6 +175,87 @@ void main() {
               ),
             ]),
           ),
+          profitLossReportProvider.overrideWith(
+            (ref) => Stream.value(
+              ProfitLossReport(
+                range: ReportDateRange.forPreset(
+                  ProfitLossPeriodPreset.currentMonth,
+                ),
+                reliability: ReportReliabilityStatus.complete,
+                completenessWarnings: const [],
+                totalEffectiveSalesCop4: 1500000000,
+                itemizedSalesCop4: 1500000000,
+                unitemizedSalesCop4: 0,
+                knownCostRevenueCop4: 1500000000,
+                knownCostOfSalesCop4: 900000000,
+                supportedGrossProfitCop4: 600000000,
+                supportedGrossMarginPercent: 40.0,
+                allocatedBusinessExpensesCop4: 200000000,
+                pendingAllocationExpensesCount: 0,
+                pendingAllocationTotalBillCop4: 0,
+                inventoryLossesCop4: 0,
+                unvaluedLossesCount: 0,
+                estimatedNetProfitCop4: 400000000,
+                estimatedNetMarginPercent: 26.7,
+                completeDaysCount: 1,
+                partialDaysCount: 0,
+                openDaysCount: 0,
+                confirmedZeroDaysCount: 0,
+                noInfoDaysCount: 0,
+                discrepancyDaysCount: 0,
+                expensesByCategory: const [
+                  ExpenseCategoryBreakdown(
+                    categoryName: 'Servicios',
+                    businessAmountCop4: 200000000,
+                    expenseCount: 1,
+                  ),
+                ],
+                cashFlow: const PeriodCashFlowSummary(
+                  commercialInflowsCop4: 1500000000,
+                  commercialOutflowsCop4: 200000000,
+                  netOperatingCashFlowCop4: 1300000000,
+                  ownerTransfersNetCop4: 0,
+                  pendingNequiCount: 0,
+                ),
+                inventoryValuation: const InventoryValuationSummary(
+                  totalAssetValueCop4: 500000000,
+                  valuedProductsCount: 1,
+                  missingCostProductsCount: 0,
+                  lowStockProductsCount: 1,
+                ),
+                topSellingItems: const [
+                  ItemPerformanceRow(
+                    key: 'PRODUCT:prod-1',
+                    itemName: 'Borrador escolar',
+                    lineType: SaleLineType.product,
+                    netQuantityMilli: 5000,
+                    netRevenueCop4: 1500000000,
+                    knownCostCop4: 900000000,
+                    grossProfitCop4: 600000000,
+                    hasPendingCost: false,
+                  ),
+                ],
+                mostProfitableItems: const [],
+                servicesPerformance: const ServicePerformanceSummary(
+                  lineCount: 0,
+                  netQuantityMilli: 0,
+                  netRevenueCop4: 0,
+                  knownCostCop4: 0,
+                  supportedGrossProfitCop4: 0,
+                  hasPendingCost: false,
+                ),
+                dailyBreakdown: const [
+                  DailyProfitPoint(
+                    date: '2026-12-09',
+                    status: DailyClosureStatus.complete,
+                    effectiveSalesCop4: 1500000000,
+                    supportedGrossProfitCop4: 600000000,
+                    allocatedExpensesCop4: 200000000,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
         child: const MiNegocioApp(),
       ),
@@ -236,5 +320,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Resma papel carta'), findsOneWidget);
     expect(find.text('Enviar a lista de compras'), findsOneWidget);
+
+    await tester.tap(find.text('Ganancias y pérdidas').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Estado de resultados (P&G)'), findsOneWidget);
+    expect(find.text('Efectivo y activos (separado de la ganancia)'), findsOneWidget);
+    expect(find.text('Exportar CSV'), findsOneWidget);
+    expect(find.text('Exportar PDF'), findsOneWidget);
+    expect(find.text('1. Borrador escolar'), findsOneWidget);
   });
 }
