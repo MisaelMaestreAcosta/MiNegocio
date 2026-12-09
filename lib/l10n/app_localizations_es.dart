@@ -439,4 +439,65 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get kpiNequiPendingReview => 'Pendientes por revisar';
+
+  @override
+  String get ordersSubtitle =>
+      'Encargos personalizados por WhatsApp y solicitudes de surtido · Valores en COP';
+
+  @override
+  String get ordersTabCustomJobs => 'Encargos WhatsApp';
+
+  @override
+  String get ordersTabProductRequests => 'Solicitudes de surtido';
+
+  @override
+  String get actionNewOrder => 'Nuevo encargo';
+
+  @override
+  String get actionNewProductRequest => 'Nueva solicitud';
+
+  @override
+  String get kpiPendingOrders => 'Encargos pendientes';
+
+  @override
+  String get kpiReadyOrders => 'Listos por entregar';
+
+  @override
+  String get kpiDueTodayOrders => 'Para entregar hoy';
+
+  @override
+  String get kpiActiveRequests => 'Solicitudes activas';
+
+  @override
+  String get ordersSearchHint =>
+      'Buscar por cliente, teléfono o descripción...';
+
+  @override
+  String get emptyOrdersMessage =>
+      'Aún no hay encargos registrados. Usa «Nuevo encargo» para anotar trabajos de WhatsApp.';
+
+  @override
+  String get emptyRequestsMessage =>
+      'No hay solicitudes de surtido anotadas. Registra aquí lo que pidan los clientes.';
+
+  @override
+  String get actionDeliverAndCharge => 'Entregar y cobrar';
+
+  @override
+  String get actionMarkReady => 'Marcar listo';
+
+  @override
+  String get actionReopenOrder => 'Volver a pendiente';
+
+  @override
+  String get actionCancelOrder => 'Cancelar';
+
+  @override
+  String get actionSendToShoppingList => 'Enviar a lista de compras';
+
+  @override
+  String get homePendingOrdersTitle => 'Encargos por entregar';
+
+  @override
+  String get homeReviewOrdersAction => 'Ver encargos';
 }

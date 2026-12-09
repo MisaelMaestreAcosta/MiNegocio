@@ -6,6 +6,7 @@ import 'package:mi_negocio/features/finance/presentation/cash_page.dart';
 import 'package:mi_negocio/features/finance/presentation/expenses_page.dart';
 import 'package:mi_negocio/features/home/presentation/home_page.dart';
 import 'package:mi_negocio/features/inventory/presentation/inventory_page.dart';
+import 'package:mi_negocio/features/orders/presentation/orders_page.dart';
 import 'package:mi_negocio/features/purchases/presentation/purchases_page.dart';
 import 'package:mi_negocio/features/sales/presentation/sales_page.dart';
 import 'package:mi_negocio/l10n/app_localizations.dart';
@@ -50,10 +51,7 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: '/orders',
-            builder: (context, state) => ModulePlaceholderPage(
-              title: AppLocalizations.of(context)!.navOrders,
-              icon: Icons.assignment_outlined,
-            ),
+            builder: (context, state) => const OrdersPage(),
           ),
           GoRoute(
             path: '/settings',
