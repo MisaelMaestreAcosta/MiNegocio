@@ -19,6 +19,8 @@ import 'package:mi_negocio/features/reports/application/reports_providers.dart';
 import 'package:mi_negocio/features/reports/domain/report_models.dart';
 import 'package:mi_negocio/features/sales/application/sales_providers.dart';
 import 'package:mi_negocio/features/sales/domain/sale_models.dart';
+import 'package:mi_negocio/features/settings/application/settings_providers.dart';
+import 'package:mi_negocio/features/settings/domain/settings_models.dart';
 
 void main() {
   setUpAll(() async {
@@ -256,6 +258,18 @@ void main() {
               ),
             ),
           ),
+          businessProfileProvider.overrideWith(
+            (ref) => Stream.value(BusinessProfileSettings.defaults),
+          ),
+          securityConfigProvider.overrideWith(
+            (ref) => Stream.value(SecuritySettingsState.defaults),
+          ),
+          backupRecordsProvider.overrideWith(
+            (ref) => Stream.value(const <BackupRecord>[]),
+          ),
+          recentAuditLogsProvider.overrideWith(
+            (ref) => Stream.value(const <AuditLog>[]),
+          ),
         ],
         child: const MiNegocioApp(),
       ),
@@ -328,5 +342,12 @@ void main() {
     expect(find.text('Exportar CSV'), findsOneWidget);
     expect(find.text('Exportar PDF'), findsOneWidget);
     expect(find.text('1. Borrador escolar'), findsOneWidget);
+
+    await tester.tap(find.text('Configuración').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Negocio y apariencia'), findsOneWidget);
+    expect(find.text('Modo de operación (Local vs Práctica)'), findsOneWidget);
+    expect(find.text('Copias de seguridad y restauración'), findsOneWidget);
+    expect(find.text('Seguridad y roles'), findsOneWidget);
   });
 }

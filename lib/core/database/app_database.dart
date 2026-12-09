@@ -422,6 +422,52 @@ class Orders extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Verified database backup metadata persisted locally (RF-025 / CA09).
+class BackupRecords extends Table {
+  TextColumn get id => text()();
+  TextColumn get environment => text()();
+  TextColumn get filePath => text()();
+  TextColumn get secondaryFilePath => text().nullable()();
+  IntColumn get fileSizeBytes => integer()();
+  TextColumn get sha256Checksum => text()();
+  IntColumn get schemaVersionAtBackup => integer()();
+  TextColumn get backupKind => text()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Local owner PIN and role access settings (RF-001 / RF-002 / RNF-005).
+class AppSecurityConfigs extends Table {
+  TextColumn get id => text()();
+  BoolColumn get pinEnabled => boolean().withDefault(const Constant(false))();
+  TextColumn get pinSalt => text().nullable()();
+  TextColumn get pinHash => text().nullable()();
+  TextColumn get activeRole => text().withDefault(const Constant('OWNER'))();
+  BoolColumn get sellerCanViewCosts =>
+      boolean().withDefault(const Constant(false))();
+  BoolColumn get sellerCanViewReports =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Immutable security, backup and configuration audit trail.
+class AuditLogs extends Table {
+  TextColumn get id => text()();
+  TextColumn get eventType => text()();
+  TextColumn get actorRole => text()();
+  TextColumn get summary => text()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Formats a [DateTime] as a local YYYY-MM-DD business date string.
 String formatIsoDate(DateTime date) {
   final y = date.year.toString().padLeft(4, '0');
@@ -454,6 +500,9 @@ String formatIsoDate(DateTime date) {
     ExpenseCategories,
     Expenses,
     Orders,
+    BackupRecords,
+    AppSecurityConfigs,
+    AuditLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -469,8 +518,13 @@ class AppDatabase extends _$AppDatabase {
     return AppDatabase(NativeDatabase.memory());
   }
 
+  /// Opens an explicit SQLite file directly (used for backup verification and tests).
+  factory AppDatabase.forFile(File dbFile) {
+    return AppDatabase(NativeDatabase(dbFile));
+  }
+
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -518,6 +572,11 @@ class AppDatabase extends _$AppDatabase {
           'ON orders(linked_sale_id) WHERE linked_sale_id IS NOT NULL;',
         );
       }
+      if (from < 7) {
+        await m.createTable(backupRecords);
+        await m.createTable(appSecurityConfigs);
+        await m.createTable(auditLogs);
+      }
     },
     beforeOpen: (details) async {
       // Enforce power-loss resilience and referential integrity (RN08 / CA10).
@@ -529,21 +588,31 @@ class AppDatabase extends _$AppDatabase {
   );
 }
 
+/// Resolves the SQLite database file path for [environment].
+Future<File> resolveDatabaseFile(
+  DataEnvironment environment, {
+  Directory? baseDirOverride,
+}) async {
+  final supportDir =
+      baseDirOverride ?? await getApplicationSupportDirectory();
+  final dataDir = Directory(p.join(supportDir.path, 'data'));
+  if (!await dataDir.exists()) {
+    await dataDir.create(recursive: true);
+  }
+  return File(p.join(dataDir.path, environment.databaseFileName));
+}
+
 LazyDatabase _openConnection(DataEnvironment environment) {
   return LazyDatabase(() async {
-    final supportDir = await getApplicationSupportDirectory();
-    final dataDir = Directory(p.join(supportDir.path, 'data'));
-    if (!await dataDir.exists()) {
-      await dataDir.create(recursive: true);
-    }
-    final dbFile = File(p.join(dataDir.path, environment.databaseFileName));
+    final dbFile = await resolveDatabaseFile(environment);
     return NativeDatabase.createInBackground(dbFile);
   });
 }
 
-/// Provides the active [AppDatabase] bound to the current [DataEnvironment].
+/// Provides the active [AppDatabase] bound to the current [DataEnvironment] and reload epoch.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final environment = ref.watch(dataEnvironmentProvider);
+  ref.watch(databaseEpochProvider);
   final db = AppDatabase.forEnvironment(environment);
   ref.onDispose(db.close);
   return db;

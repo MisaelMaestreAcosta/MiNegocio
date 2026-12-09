@@ -171,5 +171,19 @@
   "reportsDailyBreakdownTitle": "Comportamiento diario",
   "reportsServicesPerformanceTitle": "Rendimiento de servicios",
   "reportsInventoryAssetTitle": "Valor del inventario activo",
-  "reportsNoDataMessage": "Aún no hay ventas ni movimientos suficientes en el período seleccionado."
+  "reportsNoDataMessage": "Aún no hay ventas ni movimientos suficientes en el período seleccionado.",
+  "settingsSubtitle": "Perfil del establecimiento, modo práctica, seguridad por PIN y copias de seguridad locales",
+  "settingsBusinessSection": "Negocio y apariencia",
+  "settingsModeSection": "Modo de operación (Local vs Práctica)",
+  "settingsBackupsSection": "Copias de seguridad y restauración",
+  "settingsSecuritySection": "Seguridad y roles",
+  "settingsAuditSection": "Bitácora de auditoría reciente",
+  "actionSaveProfile": "Guardar configuración",
+  "actionCreateBackup": "Crear respaldo ahora",
+  "actionRestoreBackup": "Restaurar desde archivo",
+  "actionVerifyBackup": "Verificar integridad",
+  "actionSeedPractice": "Cargar datos de ejemplo",
+  "actionResetPractice": "Reiniciar base de práctica",
+  "actionConfigurePin": "Configurar PIN",
+  "actionSwitchRole": "Cambiar rol"
 }

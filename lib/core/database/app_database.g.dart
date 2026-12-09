@@ -15057,6 +15057,1547 @@ class OrdersCompanion extends UpdateCompanion<Order> {
   }
 }
 
+class $BackupRecordsTable extends BackupRecords
+    with TableInfo<$BackupRecordsTable, BackupRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BackupRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _environmentMeta = const VerificationMeta(
+    'environment',
+  );
+  @override
+  late final GeneratedColumn<String> environment = GeneratedColumn<String>(
+    'environment',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _filePathMeta = const VerificationMeta(
+    'filePath',
+  );
+  @override
+  late final GeneratedColumn<String> filePath = GeneratedColumn<String>(
+    'file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secondaryFilePathMeta = const VerificationMeta(
+    'secondaryFilePath',
+  );
+  @override
+  late final GeneratedColumn<String> secondaryFilePath =
+      GeneratedColumn<String>(
+        'secondary_file_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _fileSizeBytesMeta = const VerificationMeta(
+    'fileSizeBytes',
+  );
+  @override
+  late final GeneratedColumn<int> fileSizeBytes = GeneratedColumn<int>(
+    'file_size_bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sha256ChecksumMeta = const VerificationMeta(
+    'sha256Checksum',
+  );
+  @override
+  late final GeneratedColumn<String> sha256Checksum = GeneratedColumn<String>(
+    'sha256_checksum',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _schemaVersionAtBackupMeta =
+      const VerificationMeta('schemaVersionAtBackup');
+  @override
+  late final GeneratedColumn<int> schemaVersionAtBackup = GeneratedColumn<int>(
+    'schema_version_at_backup',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _backupKindMeta = const VerificationMeta(
+    'backupKind',
+  );
+  @override
+  late final GeneratedColumn<String> backupKind = GeneratedColumn<String>(
+    'backup_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    environment,
+    filePath,
+    secondaryFilePath,
+    fileSizeBytes,
+    sha256Checksum,
+    schemaVersionAtBackup,
+    backupKind,
+    notes,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'backup_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BackupRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('environment')) {
+      context.handle(
+        _environmentMeta,
+        environment.isAcceptableOrUnknown(
+          data['environment']!,
+          _environmentMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_environmentMeta);
+    }
+    if (data.containsKey('file_path')) {
+      context.handle(
+        _filePathMeta,
+        filePath.isAcceptableOrUnknown(data['file_path']!, _filePathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_filePathMeta);
+    }
+    if (data.containsKey('secondary_file_path')) {
+      context.handle(
+        _secondaryFilePathMeta,
+        secondaryFilePath.isAcceptableOrUnknown(
+          data['secondary_file_path']!,
+          _secondaryFilePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('file_size_bytes')) {
+      context.handle(
+        _fileSizeBytesMeta,
+        fileSizeBytes.isAcceptableOrUnknown(
+          data['file_size_bytes']!,
+          _fileSizeBytesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fileSizeBytesMeta);
+    }
+    if (data.containsKey('sha256_checksum')) {
+      context.handle(
+        _sha256ChecksumMeta,
+        sha256Checksum.isAcceptableOrUnknown(
+          data['sha256_checksum']!,
+          _sha256ChecksumMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sha256ChecksumMeta);
+    }
+    if (data.containsKey('schema_version_at_backup')) {
+      context.handle(
+        _schemaVersionAtBackupMeta,
+        schemaVersionAtBackup.isAcceptableOrUnknown(
+          data['schema_version_at_backup']!,
+          _schemaVersionAtBackupMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_schemaVersionAtBackupMeta);
+    }
+    if (data.containsKey('backup_kind')) {
+      context.handle(
+        _backupKindMeta,
+        backupKind.isAcceptableOrUnknown(data['backup_kind']!, _backupKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_backupKindMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BackupRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BackupRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      environment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}environment'],
+      )!,
+      filePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_path'],
+      )!,
+      secondaryFilePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}secondary_file_path'],
+      ),
+      fileSizeBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}file_size_bytes'],
+      )!,
+      sha256Checksum: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sha256_checksum'],
+      )!,
+      schemaVersionAtBackup: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schema_version_at_backup'],
+      )!,
+      backupKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}backup_kind'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $BackupRecordsTable createAlias(String alias) {
+    return $BackupRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class BackupRecord extends DataClass implements Insertable<BackupRecord> {
+  final String id;
+  final String environment;
+  final String filePath;
+  final String? secondaryFilePath;
+  final int fileSizeBytes;
+  final String sha256Checksum;
+  final int schemaVersionAtBackup;
+  final String backupKind;
+  final String? notes;
+  final String createdAt;
+  const BackupRecord({
+    required this.id,
+    required this.environment,
+    required this.filePath,
+    this.secondaryFilePath,
+    required this.fileSizeBytes,
+    required this.sha256Checksum,
+    required this.schemaVersionAtBackup,
+    required this.backupKind,
+    this.notes,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['environment'] = Variable<String>(environment);
+    map['file_path'] = Variable<String>(filePath);
+    if (!nullToAbsent || secondaryFilePath != null) {
+      map['secondary_file_path'] = Variable<String>(secondaryFilePath);
+    }
+    map['file_size_bytes'] = Variable<int>(fileSizeBytes);
+    map['sha256_checksum'] = Variable<String>(sha256Checksum);
+    map['schema_version_at_backup'] = Variable<int>(schemaVersionAtBackup);
+    map['backup_kind'] = Variable<String>(backupKind);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    return map;
+  }
+
+  BackupRecordsCompanion toCompanion(bool nullToAbsent) {
+    return BackupRecordsCompanion(
+      id: Value(id),
+      environment: Value(environment),
+      filePath: Value(filePath),
+      secondaryFilePath: secondaryFilePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(secondaryFilePath),
+      fileSizeBytes: Value(fileSizeBytes),
+      sha256Checksum: Value(sha256Checksum),
+      schemaVersionAtBackup: Value(schemaVersionAtBackup),
+      backupKind: Value(backupKind),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory BackupRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BackupRecord(
+      id: serializer.fromJson<String>(json['id']),
+      environment: serializer.fromJson<String>(json['environment']),
+      filePath: serializer.fromJson<String>(json['filePath']),
+      secondaryFilePath: serializer.fromJson<String?>(
+        json['secondaryFilePath'],
+      ),
+      fileSizeBytes: serializer.fromJson<int>(json['fileSizeBytes']),
+      sha256Checksum: serializer.fromJson<String>(json['sha256Checksum']),
+      schemaVersionAtBackup: serializer.fromJson<int>(
+        json['schemaVersionAtBackup'],
+      ),
+      backupKind: serializer.fromJson<String>(json['backupKind']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'environment': serializer.toJson<String>(environment),
+      'filePath': serializer.toJson<String>(filePath),
+      'secondaryFilePath': serializer.toJson<String?>(secondaryFilePath),
+      'fileSizeBytes': serializer.toJson<int>(fileSizeBytes),
+      'sha256Checksum': serializer.toJson<String>(sha256Checksum),
+      'schemaVersionAtBackup': serializer.toJson<int>(schemaVersionAtBackup),
+      'backupKind': serializer.toJson<String>(backupKind),
+      'notes': serializer.toJson<String?>(notes),
+      'createdAt': serializer.toJson<String>(createdAt),
+    };
+  }
+
+  BackupRecord copyWith({
+    String? id,
+    String? environment,
+    String? filePath,
+    Value<String?> secondaryFilePath = const Value.absent(),
+    int? fileSizeBytes,
+    String? sha256Checksum,
+    int? schemaVersionAtBackup,
+    String? backupKind,
+    Value<String?> notes = const Value.absent(),
+    String? createdAt,
+  }) => BackupRecord(
+    id: id ?? this.id,
+    environment: environment ?? this.environment,
+    filePath: filePath ?? this.filePath,
+    secondaryFilePath: secondaryFilePath.present
+        ? secondaryFilePath.value
+        : this.secondaryFilePath,
+    fileSizeBytes: fileSizeBytes ?? this.fileSizeBytes,
+    sha256Checksum: sha256Checksum ?? this.sha256Checksum,
+    schemaVersionAtBackup: schemaVersionAtBackup ?? this.schemaVersionAtBackup,
+    backupKind: backupKind ?? this.backupKind,
+    notes: notes.present ? notes.value : this.notes,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  BackupRecord copyWithCompanion(BackupRecordsCompanion data) {
+    return BackupRecord(
+      id: data.id.present ? data.id.value : this.id,
+      environment: data.environment.present
+          ? data.environment.value
+          : this.environment,
+      filePath: data.filePath.present ? data.filePath.value : this.filePath,
+      secondaryFilePath: data.secondaryFilePath.present
+          ? data.secondaryFilePath.value
+          : this.secondaryFilePath,
+      fileSizeBytes: data.fileSizeBytes.present
+          ? data.fileSizeBytes.value
+          : this.fileSizeBytes,
+      sha256Checksum: data.sha256Checksum.present
+          ? data.sha256Checksum.value
+          : this.sha256Checksum,
+      schemaVersionAtBackup: data.schemaVersionAtBackup.present
+          ? data.schemaVersionAtBackup.value
+          : this.schemaVersionAtBackup,
+      backupKind: data.backupKind.present
+          ? data.backupKind.value
+          : this.backupKind,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupRecord(')
+          ..write('id: $id, ')
+          ..write('environment: $environment, ')
+          ..write('filePath: $filePath, ')
+          ..write('secondaryFilePath: $secondaryFilePath, ')
+          ..write('fileSizeBytes: $fileSizeBytes, ')
+          ..write('sha256Checksum: $sha256Checksum, ')
+          ..write('schemaVersionAtBackup: $schemaVersionAtBackup, ')
+          ..write('backupKind: $backupKind, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    environment,
+    filePath,
+    secondaryFilePath,
+    fileSizeBytes,
+    sha256Checksum,
+    schemaVersionAtBackup,
+    backupKind,
+    notes,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BackupRecord &&
+          other.id == this.id &&
+          other.environment == this.environment &&
+          other.filePath == this.filePath &&
+          other.secondaryFilePath == this.secondaryFilePath &&
+          other.fileSizeBytes == this.fileSizeBytes &&
+          other.sha256Checksum == this.sha256Checksum &&
+          other.schemaVersionAtBackup == this.schemaVersionAtBackup &&
+          other.backupKind == this.backupKind &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt);
+}
+
+class BackupRecordsCompanion extends UpdateCompanion<BackupRecord> {
+  final Value<String> id;
+  final Value<String> environment;
+  final Value<String> filePath;
+  final Value<String?> secondaryFilePath;
+  final Value<int> fileSizeBytes;
+  final Value<String> sha256Checksum;
+  final Value<int> schemaVersionAtBackup;
+  final Value<String> backupKind;
+  final Value<String?> notes;
+  final Value<String> createdAt;
+  final Value<int> rowid;
+  const BackupRecordsCompanion({
+    this.id = const Value.absent(),
+    this.environment = const Value.absent(),
+    this.filePath = const Value.absent(),
+    this.secondaryFilePath = const Value.absent(),
+    this.fileSizeBytes = const Value.absent(),
+    this.sha256Checksum = const Value.absent(),
+    this.schemaVersionAtBackup = const Value.absent(),
+    this.backupKind = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BackupRecordsCompanion.insert({
+    required String id,
+    required String environment,
+    required String filePath,
+    this.secondaryFilePath = const Value.absent(),
+    required int fileSizeBytes,
+    required String sha256Checksum,
+    required int schemaVersionAtBackup,
+    required String backupKind,
+    this.notes = const Value.absent(),
+    required String createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       environment = Value(environment),
+       filePath = Value(filePath),
+       fileSizeBytes = Value(fileSizeBytes),
+       sha256Checksum = Value(sha256Checksum),
+       schemaVersionAtBackup = Value(schemaVersionAtBackup),
+       backupKind = Value(backupKind),
+       createdAt = Value(createdAt);
+  static Insertable<BackupRecord> custom({
+    Expression<String>? id,
+    Expression<String>? environment,
+    Expression<String>? filePath,
+    Expression<String>? secondaryFilePath,
+    Expression<int>? fileSizeBytes,
+    Expression<String>? sha256Checksum,
+    Expression<int>? schemaVersionAtBackup,
+    Expression<String>? backupKind,
+    Expression<String>? notes,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (environment != null) 'environment': environment,
+      if (filePath != null) 'file_path': filePath,
+      if (secondaryFilePath != null) 'secondary_file_path': secondaryFilePath,
+      if (fileSizeBytes != null) 'file_size_bytes': fileSizeBytes,
+      if (sha256Checksum != null) 'sha256_checksum': sha256Checksum,
+      if (schemaVersionAtBackup != null)
+        'schema_version_at_backup': schemaVersionAtBackup,
+      if (backupKind != null) 'backup_kind': backupKind,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BackupRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? environment,
+    Value<String>? filePath,
+    Value<String?>? secondaryFilePath,
+    Value<int>? fileSizeBytes,
+    Value<String>? sha256Checksum,
+    Value<int>? schemaVersionAtBackup,
+    Value<String>? backupKind,
+    Value<String?>? notes,
+    Value<String>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return BackupRecordsCompanion(
+      id: id ?? this.id,
+      environment: environment ?? this.environment,
+      filePath: filePath ?? this.filePath,
+      secondaryFilePath: secondaryFilePath ?? this.secondaryFilePath,
+      fileSizeBytes: fileSizeBytes ?? this.fileSizeBytes,
+      sha256Checksum: sha256Checksum ?? this.sha256Checksum,
+      schemaVersionAtBackup:
+          schemaVersionAtBackup ?? this.schemaVersionAtBackup,
+      backupKind: backupKind ?? this.backupKind,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (environment.present) {
+      map['environment'] = Variable<String>(environment.value);
+    }
+    if (filePath.present) {
+      map['file_path'] = Variable<String>(filePath.value);
+    }
+    if (secondaryFilePath.present) {
+      map['secondary_file_path'] = Variable<String>(secondaryFilePath.value);
+    }
+    if (fileSizeBytes.present) {
+      map['file_size_bytes'] = Variable<int>(fileSizeBytes.value);
+    }
+    if (sha256Checksum.present) {
+      map['sha256_checksum'] = Variable<String>(sha256Checksum.value);
+    }
+    if (schemaVersionAtBackup.present) {
+      map['schema_version_at_backup'] = Variable<int>(
+        schemaVersionAtBackup.value,
+      );
+    }
+    if (backupKind.present) {
+      map['backup_kind'] = Variable<String>(backupKind.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('environment: $environment, ')
+          ..write('filePath: $filePath, ')
+          ..write('secondaryFilePath: $secondaryFilePath, ')
+          ..write('fileSizeBytes: $fileSizeBytes, ')
+          ..write('sha256Checksum: $sha256Checksum, ')
+          ..write('schemaVersionAtBackup: $schemaVersionAtBackup, ')
+          ..write('backupKind: $backupKind, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AppSecurityConfigsTable extends AppSecurityConfigs
+    with TableInfo<$AppSecurityConfigsTable, AppSecurityConfig> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppSecurityConfigsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pinEnabledMeta = const VerificationMeta(
+    'pinEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> pinEnabled = GeneratedColumn<bool>(
+    'pin_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pin_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _pinSaltMeta = const VerificationMeta(
+    'pinSalt',
+  );
+  @override
+  late final GeneratedColumn<String> pinSalt = GeneratedColumn<String>(
+    'pin_salt',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pinHashMeta = const VerificationMeta(
+    'pinHash',
+  );
+  @override
+  late final GeneratedColumn<String> pinHash = GeneratedColumn<String>(
+    'pin_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _activeRoleMeta = const VerificationMeta(
+    'activeRole',
+  );
+  @override
+  late final GeneratedColumn<String> activeRole = GeneratedColumn<String>(
+    'active_role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('OWNER'),
+  );
+  static const VerificationMeta _sellerCanViewCostsMeta =
+      const VerificationMeta('sellerCanViewCosts');
+  @override
+  late final GeneratedColumn<bool> sellerCanViewCosts = GeneratedColumn<bool>(
+    'seller_can_view_costs',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("seller_can_view_costs" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _sellerCanViewReportsMeta =
+      const VerificationMeta('sellerCanViewReports');
+  @override
+  late final GeneratedColumn<bool> sellerCanViewReports = GeneratedColumn<bool>(
+    'seller_can_view_reports',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("seller_can_view_reports" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    pinEnabled,
+    pinSalt,
+    pinHash,
+    activeRole,
+    sellerCanViewCosts,
+    sellerCanViewReports,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_security_configs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AppSecurityConfig> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pin_enabled')) {
+      context.handle(
+        _pinEnabledMeta,
+        pinEnabled.isAcceptableOrUnknown(data['pin_enabled']!, _pinEnabledMeta),
+      );
+    }
+    if (data.containsKey('pin_salt')) {
+      context.handle(
+        _pinSaltMeta,
+        pinSalt.isAcceptableOrUnknown(data['pin_salt']!, _pinSaltMeta),
+      );
+    }
+    if (data.containsKey('pin_hash')) {
+      context.handle(
+        _pinHashMeta,
+        pinHash.isAcceptableOrUnknown(data['pin_hash']!, _pinHashMeta),
+      );
+    }
+    if (data.containsKey('active_role')) {
+      context.handle(
+        _activeRoleMeta,
+        activeRole.isAcceptableOrUnknown(data['active_role']!, _activeRoleMeta),
+      );
+    }
+    if (data.containsKey('seller_can_view_costs')) {
+      context.handle(
+        _sellerCanViewCostsMeta,
+        sellerCanViewCosts.isAcceptableOrUnknown(
+          data['seller_can_view_costs']!,
+          _sellerCanViewCostsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('seller_can_view_reports')) {
+      context.handle(
+        _sellerCanViewReportsMeta,
+        sellerCanViewReports.isAcceptableOrUnknown(
+          data['seller_can_view_reports']!,
+          _sellerCanViewReportsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AppSecurityConfig map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppSecurityConfig(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      pinEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pin_enabled'],
+      )!,
+      pinSalt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pin_salt'],
+      ),
+      pinHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pin_hash'],
+      ),
+      activeRole: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}active_role'],
+      )!,
+      sellerCanViewCosts: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}seller_can_view_costs'],
+      )!,
+      sellerCanViewReports: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}seller_can_view_reports'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AppSecurityConfigsTable createAlias(String alias) {
+    return $AppSecurityConfigsTable(attachedDatabase, alias);
+  }
+}
+
+class AppSecurityConfig extends DataClass
+    implements Insertable<AppSecurityConfig> {
+  final String id;
+  final bool pinEnabled;
+  final String? pinSalt;
+  final String? pinHash;
+  final String activeRole;
+  final bool sellerCanViewCosts;
+  final bool sellerCanViewReports;
+  final String updatedAt;
+  const AppSecurityConfig({
+    required this.id,
+    required this.pinEnabled,
+    this.pinSalt,
+    this.pinHash,
+    required this.activeRole,
+    required this.sellerCanViewCosts,
+    required this.sellerCanViewReports,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pin_enabled'] = Variable<bool>(pinEnabled);
+    if (!nullToAbsent || pinSalt != null) {
+      map['pin_salt'] = Variable<String>(pinSalt);
+    }
+    if (!nullToAbsent || pinHash != null) {
+      map['pin_hash'] = Variable<String>(pinHash);
+    }
+    map['active_role'] = Variable<String>(activeRole);
+    map['seller_can_view_costs'] = Variable<bool>(sellerCanViewCosts);
+    map['seller_can_view_reports'] = Variable<bool>(sellerCanViewReports);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  AppSecurityConfigsCompanion toCompanion(bool nullToAbsent) {
+    return AppSecurityConfigsCompanion(
+      id: Value(id),
+      pinEnabled: Value(pinEnabled),
+      pinSalt: pinSalt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pinSalt),
+      pinHash: pinHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pinHash),
+      activeRole: Value(activeRole),
+      sellerCanViewCosts: Value(sellerCanViewCosts),
+      sellerCanViewReports: Value(sellerCanViewReports),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AppSecurityConfig.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppSecurityConfig(
+      id: serializer.fromJson<String>(json['id']),
+      pinEnabled: serializer.fromJson<bool>(json['pinEnabled']),
+      pinSalt: serializer.fromJson<String?>(json['pinSalt']),
+      pinHash: serializer.fromJson<String?>(json['pinHash']),
+      activeRole: serializer.fromJson<String>(json['activeRole']),
+      sellerCanViewCosts: serializer.fromJson<bool>(json['sellerCanViewCosts']),
+      sellerCanViewReports: serializer.fromJson<bool>(
+        json['sellerCanViewReports'],
+      ),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'pinEnabled': serializer.toJson<bool>(pinEnabled),
+      'pinSalt': serializer.toJson<String?>(pinSalt),
+      'pinHash': serializer.toJson<String?>(pinHash),
+      'activeRole': serializer.toJson<String>(activeRole),
+      'sellerCanViewCosts': serializer.toJson<bool>(sellerCanViewCosts),
+      'sellerCanViewReports': serializer.toJson<bool>(sellerCanViewReports),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  AppSecurityConfig copyWith({
+    String? id,
+    bool? pinEnabled,
+    Value<String?> pinSalt = const Value.absent(),
+    Value<String?> pinHash = const Value.absent(),
+    String? activeRole,
+    bool? sellerCanViewCosts,
+    bool? sellerCanViewReports,
+    String? updatedAt,
+  }) => AppSecurityConfig(
+    id: id ?? this.id,
+    pinEnabled: pinEnabled ?? this.pinEnabled,
+    pinSalt: pinSalt.present ? pinSalt.value : this.pinSalt,
+    pinHash: pinHash.present ? pinHash.value : this.pinHash,
+    activeRole: activeRole ?? this.activeRole,
+    sellerCanViewCosts: sellerCanViewCosts ?? this.sellerCanViewCosts,
+    sellerCanViewReports: sellerCanViewReports ?? this.sellerCanViewReports,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AppSecurityConfig copyWithCompanion(AppSecurityConfigsCompanion data) {
+    return AppSecurityConfig(
+      id: data.id.present ? data.id.value : this.id,
+      pinEnabled: data.pinEnabled.present
+          ? data.pinEnabled.value
+          : this.pinEnabled,
+      pinSalt: data.pinSalt.present ? data.pinSalt.value : this.pinSalt,
+      pinHash: data.pinHash.present ? data.pinHash.value : this.pinHash,
+      activeRole: data.activeRole.present
+          ? data.activeRole.value
+          : this.activeRole,
+      sellerCanViewCosts: data.sellerCanViewCosts.present
+          ? data.sellerCanViewCosts.value
+          : this.sellerCanViewCosts,
+      sellerCanViewReports: data.sellerCanViewReports.present
+          ? data.sellerCanViewReports.value
+          : this.sellerCanViewReports,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSecurityConfig(')
+          ..write('id: $id, ')
+          ..write('pinEnabled: $pinEnabled, ')
+          ..write('pinSalt: $pinSalt, ')
+          ..write('pinHash: $pinHash, ')
+          ..write('activeRole: $activeRole, ')
+          ..write('sellerCanViewCosts: $sellerCanViewCosts, ')
+          ..write('sellerCanViewReports: $sellerCanViewReports, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    pinEnabled,
+    pinSalt,
+    pinHash,
+    activeRole,
+    sellerCanViewCosts,
+    sellerCanViewReports,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppSecurityConfig &&
+          other.id == this.id &&
+          other.pinEnabled == this.pinEnabled &&
+          other.pinSalt == this.pinSalt &&
+          other.pinHash == this.pinHash &&
+          other.activeRole == this.activeRole &&
+          other.sellerCanViewCosts == this.sellerCanViewCosts &&
+          other.sellerCanViewReports == this.sellerCanViewReports &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AppSecurityConfigsCompanion extends UpdateCompanion<AppSecurityConfig> {
+  final Value<String> id;
+  final Value<bool> pinEnabled;
+  final Value<String?> pinSalt;
+  final Value<String?> pinHash;
+  final Value<String> activeRole;
+  final Value<bool> sellerCanViewCosts;
+  final Value<bool> sellerCanViewReports;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const AppSecurityConfigsCompanion({
+    this.id = const Value.absent(),
+    this.pinEnabled = const Value.absent(),
+    this.pinSalt = const Value.absent(),
+    this.pinHash = const Value.absent(),
+    this.activeRole = const Value.absent(),
+    this.sellerCanViewCosts = const Value.absent(),
+    this.sellerCanViewReports = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AppSecurityConfigsCompanion.insert({
+    required String id,
+    this.pinEnabled = const Value.absent(),
+    this.pinSalt = const Value.absent(),
+    this.pinHash = const Value.absent(),
+    this.activeRole = const Value.absent(),
+    this.sellerCanViewCosts = const Value.absent(),
+    this.sellerCanViewReports = const Value.absent(),
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       updatedAt = Value(updatedAt);
+  static Insertable<AppSecurityConfig> custom({
+    Expression<String>? id,
+    Expression<bool>? pinEnabled,
+    Expression<String>? pinSalt,
+    Expression<String>? pinHash,
+    Expression<String>? activeRole,
+    Expression<bool>? sellerCanViewCosts,
+    Expression<bool>? sellerCanViewReports,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (pinEnabled != null) 'pin_enabled': pinEnabled,
+      if (pinSalt != null) 'pin_salt': pinSalt,
+      if (pinHash != null) 'pin_hash': pinHash,
+      if (activeRole != null) 'active_role': activeRole,
+      if (sellerCanViewCosts != null)
+        'seller_can_view_costs': sellerCanViewCosts,
+      if (sellerCanViewReports != null)
+        'seller_can_view_reports': sellerCanViewReports,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AppSecurityConfigsCompanion copyWith({
+    Value<String>? id,
+    Value<bool>? pinEnabled,
+    Value<String?>? pinSalt,
+    Value<String?>? pinHash,
+    Value<String>? activeRole,
+    Value<bool>? sellerCanViewCosts,
+    Value<bool>? sellerCanViewReports,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AppSecurityConfigsCompanion(
+      id: id ?? this.id,
+      pinEnabled: pinEnabled ?? this.pinEnabled,
+      pinSalt: pinSalt ?? this.pinSalt,
+      pinHash: pinHash ?? this.pinHash,
+      activeRole: activeRole ?? this.activeRole,
+      sellerCanViewCosts: sellerCanViewCosts ?? this.sellerCanViewCosts,
+      sellerCanViewReports: sellerCanViewReports ?? this.sellerCanViewReports,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (pinEnabled.present) {
+      map['pin_enabled'] = Variable<bool>(pinEnabled.value);
+    }
+    if (pinSalt.present) {
+      map['pin_salt'] = Variable<String>(pinSalt.value);
+    }
+    if (pinHash.present) {
+      map['pin_hash'] = Variable<String>(pinHash.value);
+    }
+    if (activeRole.present) {
+      map['active_role'] = Variable<String>(activeRole.value);
+    }
+    if (sellerCanViewCosts.present) {
+      map['seller_can_view_costs'] = Variable<bool>(sellerCanViewCosts.value);
+    }
+    if (sellerCanViewReports.present) {
+      map['seller_can_view_reports'] = Variable<bool>(
+        sellerCanViewReports.value,
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSecurityConfigsCompanion(')
+          ..write('id: $id, ')
+          ..write('pinEnabled: $pinEnabled, ')
+          ..write('pinSalt: $pinSalt, ')
+          ..write('pinHash: $pinHash, ')
+          ..write('activeRole: $activeRole, ')
+          ..write('sellerCanViewCosts: $sellerCanViewCosts, ')
+          ..write('sellerCanViewReports: $sellerCanViewReports, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AuditLogsTable extends AuditLogs
+    with TableInfo<$AuditLogsTable, AuditLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AuditLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _eventTypeMeta = const VerificationMeta(
+    'eventType',
+  );
+  @override
+  late final GeneratedColumn<String> eventType = GeneratedColumn<String>(
+    'event_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _actorRoleMeta = const VerificationMeta(
+    'actorRole',
+  );
+  @override
+  late final GeneratedColumn<String> actorRole = GeneratedColumn<String>(
+    'actor_role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _summaryMeta = const VerificationMeta(
+    'summary',
+  );
+  @override
+  late final GeneratedColumn<String> summary = GeneratedColumn<String>(
+    'summary',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    eventType,
+    actorRole,
+    summary,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'audit_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AuditLog> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('event_type')) {
+      context.handle(
+        _eventTypeMeta,
+        eventType.isAcceptableOrUnknown(data['event_type']!, _eventTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventTypeMeta);
+    }
+    if (data.containsKey('actor_role')) {
+      context.handle(
+        _actorRoleMeta,
+        actorRole.isAcceptableOrUnknown(data['actor_role']!, _actorRoleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_actorRoleMeta);
+    }
+    if (data.containsKey('summary')) {
+      context.handle(
+        _summaryMeta,
+        summary.isAcceptableOrUnknown(data['summary']!, _summaryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_summaryMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AuditLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AuditLog(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      eventType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_type'],
+      )!,
+      actorRole: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}actor_role'],
+      )!,
+      summary: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}summary'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AuditLogsTable createAlias(String alias) {
+    return $AuditLogsTable(attachedDatabase, alias);
+  }
+}
+
+class AuditLog extends DataClass implements Insertable<AuditLog> {
+  final String id;
+  final String eventType;
+  final String actorRole;
+  final String summary;
+  final String createdAt;
+  const AuditLog({
+    required this.id,
+    required this.eventType,
+    required this.actorRole,
+    required this.summary,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['event_type'] = Variable<String>(eventType);
+    map['actor_role'] = Variable<String>(actorRole);
+    map['summary'] = Variable<String>(summary);
+    map['created_at'] = Variable<String>(createdAt);
+    return map;
+  }
+
+  AuditLogsCompanion toCompanion(bool nullToAbsent) {
+    return AuditLogsCompanion(
+      id: Value(id),
+      eventType: Value(eventType),
+      actorRole: Value(actorRole),
+      summary: Value(summary),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory AuditLog.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AuditLog(
+      id: serializer.fromJson<String>(json['id']),
+      eventType: serializer.fromJson<String>(json['eventType']),
+      actorRole: serializer.fromJson<String>(json['actorRole']),
+      summary: serializer.fromJson<String>(json['summary']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'eventType': serializer.toJson<String>(eventType),
+      'actorRole': serializer.toJson<String>(actorRole),
+      'summary': serializer.toJson<String>(summary),
+      'createdAt': serializer.toJson<String>(createdAt),
+    };
+  }
+
+  AuditLog copyWith({
+    String? id,
+    String? eventType,
+    String? actorRole,
+    String? summary,
+    String? createdAt,
+  }) => AuditLog(
+    id: id ?? this.id,
+    eventType: eventType ?? this.eventType,
+    actorRole: actorRole ?? this.actorRole,
+    summary: summary ?? this.summary,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  AuditLog copyWithCompanion(AuditLogsCompanion data) {
+    return AuditLog(
+      id: data.id.present ? data.id.value : this.id,
+      eventType: data.eventType.present ? data.eventType.value : this.eventType,
+      actorRole: data.actorRole.present ? data.actorRole.value : this.actorRole,
+      summary: data.summary.present ? data.summary.value : this.summary,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AuditLog(')
+          ..write('id: $id, ')
+          ..write('eventType: $eventType, ')
+          ..write('actorRole: $actorRole, ')
+          ..write('summary: $summary, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, eventType, actorRole, summary, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AuditLog &&
+          other.id == this.id &&
+          other.eventType == this.eventType &&
+          other.actorRole == this.actorRole &&
+          other.summary == this.summary &&
+          other.createdAt == this.createdAt);
+}
+
+class AuditLogsCompanion extends UpdateCompanion<AuditLog> {
+  final Value<String> id;
+  final Value<String> eventType;
+  final Value<String> actorRole;
+  final Value<String> summary;
+  final Value<String> createdAt;
+  final Value<int> rowid;
+  const AuditLogsCompanion({
+    this.id = const Value.absent(),
+    this.eventType = const Value.absent(),
+    this.actorRole = const Value.absent(),
+    this.summary = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AuditLogsCompanion.insert({
+    required String id,
+    required String eventType,
+    required String actorRole,
+    required String summary,
+    required String createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       eventType = Value(eventType),
+       actorRole = Value(actorRole),
+       summary = Value(summary),
+       createdAt = Value(createdAt);
+  static Insertable<AuditLog> custom({
+    Expression<String>? id,
+    Expression<String>? eventType,
+    Expression<String>? actorRole,
+    Expression<String>? summary,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (eventType != null) 'event_type': eventType,
+      if (actorRole != null) 'actor_role': actorRole,
+      if (summary != null) 'summary': summary,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AuditLogsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? eventType,
+    Value<String>? actorRole,
+    Value<String>? summary,
+    Value<String>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return AuditLogsCompanion(
+      id: id ?? this.id,
+      eventType: eventType ?? this.eventType,
+      actorRole: actorRole ?? this.actorRole,
+      summary: summary ?? this.summary,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (eventType.present) {
+      map['event_type'] = Variable<String>(eventType.value);
+    }
+    if (actorRole.present) {
+      map['actor_role'] = Variable<String>(actorRole.value);
+    }
+    if (summary.present) {
+      map['summary'] = Variable<String>(summary.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AuditLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('eventType: $eventType, ')
+          ..write('actorRole: $actorRole, ')
+          ..write('summary: $summary, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -15094,6 +16635,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $ExpenseCategoriesTable(this);
   late final $ExpensesTable expenses = $ExpensesTable(this);
   late final $OrdersTable orders = $OrdersTable(this);
+  late final $BackupRecordsTable backupRecords = $BackupRecordsTable(this);
+  late final $AppSecurityConfigsTable appSecurityConfigs =
+      $AppSecurityConfigsTable(this);
+  late final $AuditLogsTable auditLogs = $AuditLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -15121,6 +16666,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     expenseCategories,
     expenses,
     orders,
+    backupRecords,
+    appSecurityConfigs,
+    auditLogs,
   ];
 }
 
@@ -26508,6 +28056,812 @@ typedef $$OrdersTableProcessedTableManager =
       Order,
       PrefetchHooks Function({bool linkedSaleId})
     >;
+typedef $$BackupRecordsTableCreateCompanionBuilder =
+    BackupRecordsCompanion Function({
+      required String id,
+      required String environment,
+      required String filePath,
+      Value<String?> secondaryFilePath,
+      required int fileSizeBytes,
+      required String sha256Checksum,
+      required int schemaVersionAtBackup,
+      required String backupKind,
+      Value<String?> notes,
+      required String createdAt,
+      Value<int> rowid,
+    });
+typedef $$BackupRecordsTableUpdateCompanionBuilder =
+    BackupRecordsCompanion Function({
+      Value<String> id,
+      Value<String> environment,
+      Value<String> filePath,
+      Value<String?> secondaryFilePath,
+      Value<int> fileSizeBytes,
+      Value<String> sha256Checksum,
+      Value<int> schemaVersionAtBackup,
+      Value<String> backupKind,
+      Value<String?> notes,
+      Value<String> createdAt,
+      Value<int> rowid,
+    });
+
+class $$BackupRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $BackupRecordsTable> {
+  $$BackupRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get environment => $composableBuilder(
+    column: $table.environment,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get secondaryFilePath => $composableBuilder(
+    column: $table.secondaryFilePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fileSizeBytes => $composableBuilder(
+    column: $table.fileSizeBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sha256Checksum => $composableBuilder(
+    column: $table.sha256Checksum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get schemaVersionAtBackup => $composableBuilder(
+    column: $table.schemaVersionAtBackup,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get backupKind => $composableBuilder(
+    column: $table.backupKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BackupRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BackupRecordsTable> {
+  $$BackupRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get environment => $composableBuilder(
+    column: $table.environment,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get secondaryFilePath => $composableBuilder(
+    column: $table.secondaryFilePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fileSizeBytes => $composableBuilder(
+    column: $table.fileSizeBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sha256Checksum => $composableBuilder(
+    column: $table.sha256Checksum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get schemaVersionAtBackup => $composableBuilder(
+    column: $table.schemaVersionAtBackup,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get backupKind => $composableBuilder(
+    column: $table.backupKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BackupRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BackupRecordsTable> {
+  $$BackupRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get environment => $composableBuilder(
+    column: $table.environment,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get filePath =>
+      $composableBuilder(column: $table.filePath, builder: (column) => column);
+
+  GeneratedColumn<String> get secondaryFilePath => $composableBuilder(
+    column: $table.secondaryFilePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get fileSizeBytes => $composableBuilder(
+    column: $table.fileSizeBytes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sha256Checksum => $composableBuilder(
+    column: $table.sha256Checksum,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get schemaVersionAtBackup => $composableBuilder(
+    column: $table.schemaVersionAtBackup,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get backupKind => $composableBuilder(
+    column: $table.backupKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$BackupRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BackupRecordsTable,
+          BackupRecord,
+          $$BackupRecordsTableFilterComposer,
+          $$BackupRecordsTableOrderingComposer,
+          $$BackupRecordsTableAnnotationComposer,
+          $$BackupRecordsTableCreateCompanionBuilder,
+          $$BackupRecordsTableUpdateCompanionBuilder,
+          (
+            BackupRecord,
+            BaseReferences<_$AppDatabase, $BackupRecordsTable, BackupRecord>,
+          ),
+          BackupRecord,
+          PrefetchHooks Function()
+        > {
+  $$BackupRecordsTableTableManager(_$AppDatabase db, $BackupRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BackupRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BackupRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BackupRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> environment = const Value.absent(),
+                Value<String> filePath = const Value.absent(),
+                Value<String?> secondaryFilePath = const Value.absent(),
+                Value<int> fileSizeBytes = const Value.absent(),
+                Value<String> sha256Checksum = const Value.absent(),
+                Value<int> schemaVersionAtBackup = const Value.absent(),
+                Value<String> backupKind = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BackupRecordsCompanion(
+                id: id,
+                environment: environment,
+                filePath: filePath,
+                secondaryFilePath: secondaryFilePath,
+                fileSizeBytes: fileSizeBytes,
+                sha256Checksum: sha256Checksum,
+                schemaVersionAtBackup: schemaVersionAtBackup,
+                backupKind: backupKind,
+                notes: notes,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String environment,
+                required String filePath,
+                Value<String?> secondaryFilePath = const Value.absent(),
+                required int fileSizeBytes,
+                required String sha256Checksum,
+                required int schemaVersionAtBackup,
+                required String backupKind,
+                Value<String?> notes = const Value.absent(),
+                required String createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => BackupRecordsCompanion.insert(
+                id: id,
+                environment: environment,
+                filePath: filePath,
+                secondaryFilePath: secondaryFilePath,
+                fileSizeBytes: fileSizeBytes,
+                sha256Checksum: sha256Checksum,
+                schemaVersionAtBackup: schemaVersionAtBackup,
+                backupKind: backupKind,
+                notes: notes,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BackupRecordsTable, BackupRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BackupRecordsTable,
+                    BackupRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BackupRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BackupRecordsTable,
+      BackupRecord,
+      $$BackupRecordsTableFilterComposer,
+      $$BackupRecordsTableOrderingComposer,
+      $$BackupRecordsTableAnnotationComposer,
+      $$BackupRecordsTableCreateCompanionBuilder,
+      $$BackupRecordsTableUpdateCompanionBuilder,
+      (
+        BackupRecord,
+        BaseReferences<_$AppDatabase, $BackupRecordsTable, BackupRecord>,
+      ),
+      BackupRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$AppSecurityConfigsTableCreateCompanionBuilder =
+    AppSecurityConfigsCompanion Function({
+      required String id,
+      Value<bool> pinEnabled,
+      Value<String?> pinSalt,
+      Value<String?> pinHash,
+      Value<String> activeRole,
+      Value<bool> sellerCanViewCosts,
+      Value<bool> sellerCanViewReports,
+      required String updatedAt,
+      Value<int> rowid,
+    });
+typedef $$AppSecurityConfigsTableUpdateCompanionBuilder =
+    AppSecurityConfigsCompanion Function({
+      Value<String> id,
+      Value<bool> pinEnabled,
+      Value<String?> pinSalt,
+      Value<String?> pinHash,
+      Value<String> activeRole,
+      Value<bool> sellerCanViewCosts,
+      Value<bool> sellerCanViewReports,
+      Value<String> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$AppSecurityConfigsTableFilterComposer
+    extends Composer<_$AppDatabase, $AppSecurityConfigsTable> {
+  $$AppSecurityConfigsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pinEnabled => $composableBuilder(
+    column: $table.pinEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pinSalt => $composableBuilder(
+    column: $table.pinSalt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pinHash => $composableBuilder(
+    column: $table.pinHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get activeRole => $composableBuilder(
+    column: $table.activeRole,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sellerCanViewCosts => $composableBuilder(
+    column: $table.sellerCanViewCosts,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sellerCanViewReports => $composableBuilder(
+    column: $table.sellerCanViewReports,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AppSecurityConfigsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AppSecurityConfigsTable> {
+  $$AppSecurityConfigsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pinEnabled => $composableBuilder(
+    column: $table.pinEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pinSalt => $composableBuilder(
+    column: $table.pinSalt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pinHash => $composableBuilder(
+    column: $table.pinHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get activeRole => $composableBuilder(
+    column: $table.activeRole,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sellerCanViewCosts => $composableBuilder(
+    column: $table.sellerCanViewCosts,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sellerCanViewReports => $composableBuilder(
+    column: $table.sellerCanViewReports,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AppSecurityConfigsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AppSecurityConfigsTable> {
+  $$AppSecurityConfigsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get pinEnabled => $composableBuilder(
+    column: $table.pinEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pinSalt =>
+      $composableBuilder(column: $table.pinSalt, builder: (column) => column);
+
+  GeneratedColumn<String> get pinHash =>
+      $composableBuilder(column: $table.pinHash, builder: (column) => column);
+
+  GeneratedColumn<String> get activeRole => $composableBuilder(
+    column: $table.activeRole,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get sellerCanViewCosts => $composableBuilder(
+    column: $table.sellerCanViewCosts,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get sellerCanViewReports => $composableBuilder(
+    column: $table.sellerCanViewReports,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$AppSecurityConfigsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AppSecurityConfigsTable,
+          AppSecurityConfig,
+          $$AppSecurityConfigsTableFilterComposer,
+          $$AppSecurityConfigsTableOrderingComposer,
+          $$AppSecurityConfigsTableAnnotationComposer,
+          $$AppSecurityConfigsTableCreateCompanionBuilder,
+          $$AppSecurityConfigsTableUpdateCompanionBuilder,
+          (
+            AppSecurityConfig,
+            BaseReferences<
+              _$AppDatabase,
+              $AppSecurityConfigsTable,
+              AppSecurityConfig
+            >,
+          ),
+          AppSecurityConfig,
+          PrefetchHooks Function()
+        > {
+  $$AppSecurityConfigsTableTableManager(
+    _$AppDatabase db,
+    $AppSecurityConfigsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppSecurityConfigsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppSecurityConfigsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppSecurityConfigsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<bool> pinEnabled = const Value.absent(),
+                Value<String?> pinSalt = const Value.absent(),
+                Value<String?> pinHash = const Value.absent(),
+                Value<String> activeRole = const Value.absent(),
+                Value<bool> sellerCanViewCosts = const Value.absent(),
+                Value<bool> sellerCanViewReports = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AppSecurityConfigsCompanion(
+                id: id,
+                pinEnabled: pinEnabled,
+                pinSalt: pinSalt,
+                pinHash: pinHash,
+                activeRole: activeRole,
+                sellerCanViewCosts: sellerCanViewCosts,
+                sellerCanViewReports: sellerCanViewReports,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<bool> pinEnabled = const Value.absent(),
+                Value<String?> pinSalt = const Value.absent(),
+                Value<String?> pinHash = const Value.absent(),
+                Value<String> activeRole = const Value.absent(),
+                Value<bool> sellerCanViewCosts = const Value.absent(),
+                Value<bool> sellerCanViewReports = const Value.absent(),
+                required String updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AppSecurityConfigsCompanion.insert(
+                id: id,
+                pinEnabled: pinEnabled,
+                pinSalt: pinSalt,
+                pinHash: pinHash,
+                activeRole: activeRole,
+                sellerCanViewCosts: sellerCanViewCosts,
+                sellerCanViewReports: sellerCanViewReports,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AppSecurityConfigsTable, AppSecurityConfig>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AppSecurityConfigsTable,
+                    AppSecurityConfig
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AppSecurityConfigsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AppSecurityConfigsTable,
+      AppSecurityConfig,
+      $$AppSecurityConfigsTableFilterComposer,
+      $$AppSecurityConfigsTableOrderingComposer,
+      $$AppSecurityConfigsTableAnnotationComposer,
+      $$AppSecurityConfigsTableCreateCompanionBuilder,
+      $$AppSecurityConfigsTableUpdateCompanionBuilder,
+      (
+        AppSecurityConfig,
+        BaseReferences<
+          _$AppDatabase,
+          $AppSecurityConfigsTable,
+          AppSecurityConfig
+        >,
+      ),
+      AppSecurityConfig,
+      PrefetchHooks Function()
+    >;
+typedef $$AuditLogsTableCreateCompanionBuilder = AuditLogsCompanion Function({
+  required String id,
+  required String eventType,
+  required String actorRole,
+  required String summary,
+  required String createdAt,
+  Value<int> rowid,
+});
+typedef $$AuditLogsTableUpdateCompanionBuilder = AuditLogsCompanion Function({
+  Value<String> id,
+  Value<String> eventType,
+  Value<String> actorRole,
+  Value<String> summary,
+  Value<String> createdAt,
+  Value<int> rowid,
+});
+
+class $$AuditLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $AuditLogsTable> {
+  $$AuditLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get eventType => $composableBuilder(
+    column: $table.eventType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actorRole => $composableBuilder(
+    column: $table.actorRole,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get summary => $composableBuilder(
+    column: $table.summary,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AuditLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AuditLogsTable> {
+  $$AuditLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get eventType => $composableBuilder(
+    column: $table.eventType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actorRole => $composableBuilder(
+    column: $table.actorRole,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get summary => $composableBuilder(
+    column: $table.summary,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AuditLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AuditLogsTable> {
+  $$AuditLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get eventType =>
+      $composableBuilder(column: $table.eventType, builder: (column) => column);
+
+  GeneratedColumn<String> get actorRole =>
+      $composableBuilder(column: $table.actorRole, builder: (column) => column);
+
+  GeneratedColumn<String> get summary =>
+      $composableBuilder(column: $table.summary, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$AuditLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AuditLogsTable,
+          AuditLog,
+          $$AuditLogsTableFilterComposer,
+          $$AuditLogsTableOrderingComposer,
+          $$AuditLogsTableAnnotationComposer,
+          $$AuditLogsTableCreateCompanionBuilder,
+          $$AuditLogsTableUpdateCompanionBuilder,
+          (AuditLog, BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLog>),
+          AuditLog,
+          PrefetchHooks Function()
+        > {
+  $$AuditLogsTableTableManager(_$AppDatabase db, $AuditLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AuditLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AuditLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AuditLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> eventType = const Value.absent(),
+                Value<String> actorRole = const Value.absent(),
+                Value<String> summary = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AuditLogsCompanion(
+                id: id,
+                eventType: eventType,
+                actorRole: actorRole,
+                summary: summary,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String eventType,
+                required String actorRole,
+                required String summary,
+                required String createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AuditLogsCompanion.insert(
+                id: id,
+                eventType: eventType,
+                actorRole: actorRole,
+                summary: summary,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AuditLogsTable, AuditLog>(table),
+                  BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLog>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AuditLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AuditLogsTable,
+      AuditLog,
+      $$AuditLogsTableFilterComposer,
+      $$AuditLogsTableOrderingComposer,
+      $$AuditLogsTableAnnotationComposer,
+      $$AuditLogsTableCreateCompanionBuilder,
+      $$AuditLogsTableUpdateCompanionBuilder,
+      (AuditLog, BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLog>),
+      AuditLog,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -26556,4 +28910,10 @@ class $AppDatabaseManager {
       $$ExpensesTableTableManager(_db, _db.expenses);
   $$OrdersTableTableManager get orders =>
       $$OrdersTableTableManager(_db, _db.orders);
+  $$BackupRecordsTableTableManager get backupRecords =>
+      $$BackupRecordsTableTableManager(_db, _db.backupRecords);
+  $$AppSecurityConfigsTableTableManager get appSecurityConfigs =>
+      $$AppSecurityConfigsTableTableManager(_db, _db.appSecurityConfigs);
+  $$AuditLogsTableTableManager get auditLogs =>
+      $$AuditLogsTableTableManager(_db, _db.auditLogs);
 }
