@@ -14,3 +14,6 @@ enum DataEnvironment {
 final dataEnvironmentProvider = StateProvider<DataEnvironment>(
   (ref) => DataEnvironment.production,
 );
+
+/// Epoch counter incremented after restores or practice resets to reopen SQLite cleanly.
+final databaseEpochProvider = StateProvider<int>((ref) => 0);
