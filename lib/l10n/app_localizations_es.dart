@@ -500,4 +500,55 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeReviewOrdersAction => 'Ver encargos';
+
+  @override
+  String get reportsSubtitle =>
+      'Rentabilidad real, gastos del negocio, flujo de caja y rankings comerciales · Valores en COP';
+
+  @override
+  String get actionExportCsv => 'Exportar CSV';
+
+  @override
+  String get actionExportPdf => 'Exportar PDF';
+
+  @override
+  String get kpiEffectiveSales => 'Ventas efectivas';
+
+  @override
+  String get kpiSupportedGrossProfit => 'Ganancia bruta sustentada';
+
+  @override
+  String get kpiBusinessExpenses => 'Gastos del negocio';
+
+  @override
+  String get kpiEstimatedNetProfit => 'Ganancia neta estimada';
+
+  @override
+  String get reportsStatementTitle => 'Estado de resultados (P&G)';
+
+  @override
+  String get reportsCashVsProfitTitle =>
+      'Efectivo y activos (separado de la ganancia)';
+
+  @override
+  String get reportsExpensesByCategoryTitle => 'Gastos por categoría';
+
+  @override
+  String get reportsTopItemsTitle => 'Más vendidos';
+
+  @override
+  String get reportsMostProfitableTitle => 'Más rentables';
+
+  @override
+  String get reportsDailyBreakdownTitle => 'Comportamiento diario';
+
+  @override
+  String get reportsServicesPerformanceTitle => 'Rendimiento de servicios';
+
+  @override
+  String get reportsInventoryAssetTitle => 'Valor del inventario activo';
+
+  @override
+  String get reportsNoDataMessage =>
+      'Aún no hay ventas ni movimientos suficientes en el período seleccionado.';
 }
