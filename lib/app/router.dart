@@ -8,6 +8,7 @@ import 'package:mi_negocio/features/home/presentation/home_page.dart';
 import 'package:mi_negocio/features/inventory/presentation/inventory_page.dart';
 import 'package:mi_negocio/features/orders/presentation/orders_page.dart';
 import 'package:mi_negocio/features/purchases/presentation/purchases_page.dart';
+import 'package:mi_negocio/features/reports/presentation/profit_loss_page.dart';
 import 'package:mi_negocio/features/sales/presentation/sales_page.dart';
 import 'package:mi_negocio/l10n/app_localizations.dart';
 
@@ -40,10 +41,7 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: '/profit-loss',
-            builder: (context, state) => ModulePlaceholderPage(
-              title: AppLocalizations.of(context)!.navProfitAndLoss,
-              icon: Icons.show_chart,
-            ),
+            builder: (context, state) => const ProfitLossPage(),
           ),
           GoRoute(
             path: '/cash',

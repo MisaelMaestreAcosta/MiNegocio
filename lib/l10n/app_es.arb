@@ -155,5 +155,21 @@
   "actionCancelOrder": "Cancelar",
   "actionSendToShoppingList": "Enviar a lista de compras",
   "homePendingOrdersTitle": "Encargos por entregar",
-  "homeReviewOrdersAction": "Ver encargos"
+  "homeReviewOrdersAction": "Ver encargos",
+  "reportsSubtitle": "Rentabilidad real, gastos del negocio, flujo de caja y rankings comerciales · Valores en COP",
+  "actionExportCsv": "Exportar CSV",
+  "actionExportPdf": "Exportar PDF",
+  "kpiEffectiveSales": "Ventas efectivas",
+  "kpiSupportedGrossProfit": "Ganancia bruta sustentada",
+  "kpiBusinessExpenses": "Gastos del negocio",
+  "kpiEstimatedNetProfit": "Ganancia neta estimada",
+  "reportsStatementTitle": "Estado de resultados (P&G)",
+  "reportsCashVsProfitTitle": "Efectivo y activos (separado de la ganancia)",
+  "reportsExpensesByCategoryTitle": "Gastos por categoría",
+  "reportsTopItemsTitle": "Más vendidos",
+  "reportsMostProfitableTitle": "Más rentables",
+  "reportsDailyBreakdownTitle": "Comportamiento diario",
+  "reportsServicesPerformanceTitle": "Rendimiento de servicios",
+  "reportsInventoryAssetTitle": "Valor del inventario activo",
+  "reportsNoDataMessage": "Aún no hay ventas ni movimientos suficientes en el período seleccionado."
 }

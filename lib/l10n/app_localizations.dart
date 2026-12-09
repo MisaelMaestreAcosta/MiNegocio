@@ -1026,6 +1026,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ver encargos'**
   String get homeReviewOrdersAction;
+
+  /// No description provided for @reportsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Rentabilidad real, gastos del negocio, flujo de caja y rankings comerciales · Valores en COP'**
+  String get reportsSubtitle;
+
+  /// No description provided for @actionExportCsv.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar CSV'**
+  String get actionExportCsv;
+
+  /// No description provided for @actionExportPdf.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar PDF'**
+  String get actionExportPdf;
+
+  /// No description provided for @kpiEffectiveSales.
+  ///
+  /// In es, this message translates to:
+  /// **'Ventas efectivas'**
+  String get kpiEffectiveSales;
+
+  /// No description provided for @kpiSupportedGrossProfit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganancia bruta sustentada'**
+  String get kpiSupportedGrossProfit;
+
+  /// No description provided for @kpiBusinessExpenses.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos del negocio'**
+  String get kpiBusinessExpenses;
+
+  /// No description provided for @kpiEstimatedNetProfit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganancia neta estimada'**
+  String get kpiEstimatedNetProfit;
+
+  /// No description provided for @reportsStatementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado de resultados (P&G)'**
+  String get reportsStatementTitle;
+
+  /// No description provided for @reportsCashVsProfitTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo y activos (separado de la ganancia)'**
+  String get reportsCashVsProfitTitle;
+
+  /// No description provided for @reportsExpensesByCategoryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos por categoría'**
+  String get reportsExpensesByCategoryTitle;
+
+  /// No description provided for @reportsTopItemsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Más vendidos'**
+  String get reportsTopItemsTitle;
+
+  /// No description provided for @reportsMostProfitableTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Más rentables'**
+  String get reportsMostProfitableTitle;
+
+  /// No description provided for @reportsDailyBreakdownTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comportamiento diario'**
+  String get reportsDailyBreakdownTitle;
+
+  /// No description provided for @reportsServicesPerformanceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Rendimiento de servicios'**
+  String get reportsServicesPerformanceTitle;
+
+  /// No description provided for @reportsInventoryAssetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor del inventario activo'**
+  String get reportsInventoryAssetTitle;
+
+  /// No description provided for @reportsNoDataMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay ventas ni movimientos suficientes en el período seleccionado.'**
+  String get reportsNoDataMessage;
 }
 
 class _AppLocalizationsDelegate
