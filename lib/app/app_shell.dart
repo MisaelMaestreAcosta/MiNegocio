@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:mi_negocio/core/database/data_environment.dart';
 import 'package:mi_negocio/core/theme/app_theme.dart';
+import 'package:mi_negocio/features/settings/application/settings_providers.dart';
+import 'package:mi_negocio/features/settings/domain/settings_models.dart';
 import 'package:mi_negocio/l10n/app_localizations.dart';
 
 /// Persistent desktop shell with fixed sidebar and minimalist top bar.
@@ -20,6 +22,12 @@ class AppShell extends ConsumerWidget {
     final isDark = theme.brightness == Brightness.dark;
     final environment = ref.watch(dataEnvironmentProvider);
     final isPractice = environment == DataEnvironment.practice;
+    final profileName =
+        ref.watch(businessProfileProvider).valueOrNull?.name ??
+        l10n.defaultBusinessSubtitle;
+    final security =
+        ref.watch(securityConfigProvider).valueOrNull ??
+        SecuritySettingsState.defaults;
 
     final navItems = <_NavItem>[
       _NavItem('/', l10n.navHome, Icons.grid_view_outlined),
@@ -83,7 +91,7 @@ class AppShell extends ConsumerWidget {
                               ),
                             ),
                             Text(
-                              l10n.defaultBusinessSubtitle,
+                              profileName,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: isDark
                                     ? AppColors.darkTextSecondary
@@ -193,11 +201,31 @@ class AppShell extends ConsumerWidget {
                   child: Row(
                     children: [
                       Text(
-                        l10n.defaultBusinessSubtitle,
+                        profileName,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
+                      if (security.activeRole == AppUserRole.seller) ...[
+                        const SizedBox(width: 12),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.warningSurface,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            'Modo vendedor',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: AppColors.warningText,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
                       const Spacer(),
                       Text(
                         formattedDate,

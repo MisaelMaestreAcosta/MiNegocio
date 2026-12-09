@@ -35,7 +35,7 @@ class PinHasher {
     int iterations = 10000,
   }) {
     final cleanPin = pin.trim();
-    var bytes = utf8.encode('$salt:$cleanPin');
+    List<int> bytes = utf8.encode('$salt:$cleanPin');
     for (var i = 0; i < iterations; i++) {
       bytes = sha256.convert(bytes).bytes;
     }

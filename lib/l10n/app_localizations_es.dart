@@ -551,4 +551,47 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportsNoDataMessage =>
       'Aún no hay ventas ni movimientos suficientes en el período seleccionado.';
+
+  @override
+  String get settingsSubtitle =>
+      'Perfil del establecimiento, modo práctica, seguridad por PIN y copias de seguridad locales';
+
+  @override
+  String get settingsBusinessSection => 'Negocio y apariencia';
+
+  @override
+  String get settingsModeSection => 'Modo de operación (Local vs Práctica)';
+
+  @override
+  String get settingsBackupsSection => 'Copias de seguridad y restauración';
+
+  @override
+  String get settingsSecuritySection => 'Seguridad y roles';
+
+  @override
+  String get settingsAuditSection => 'Bitácora de auditoría reciente';
+
+  @override
+  String get actionSaveProfile => 'Guardar configuración';
+
+  @override
+  String get actionCreateBackup => 'Crear respaldo ahora';
+
+  @override
+  String get actionRestoreBackup => 'Restaurar desde archivo';
+
+  @override
+  String get actionVerifyBackup => 'Verificar integridad';
+
+  @override
+  String get actionSeedPractice => 'Cargar datos de ejemplo';
+
+  @override
+  String get actionResetPractice => 'Reiniciar base de práctica';
+
+  @override
+  String get actionConfigurePin => 'Configurar PIN';
+
+  @override
+  String get actionSwitchRole => 'Cambiar rol';
 }

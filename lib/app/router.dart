@@ -1,7 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mi_negocio/app/app_shell.dart';
-import 'package:mi_negocio/core/widgets/module_placeholder_page.dart';
 import 'package:mi_negocio/features/finance/presentation/cash_page.dart';
 import 'package:mi_negocio/features/finance/presentation/expenses_page.dart';
 import 'package:mi_negocio/features/home/presentation/home_page.dart';
@@ -10,7 +8,7 @@ import 'package:mi_negocio/features/orders/presentation/orders_page.dart';
 import 'package:mi_negocio/features/purchases/presentation/purchases_page.dart';
 import 'package:mi_negocio/features/reports/presentation/profit_loss_page.dart';
 import 'package:mi_negocio/features/sales/presentation/sales_page.dart';
-import 'package:mi_negocio/l10n/app_localizations.dart';
+import 'package:mi_negocio/features/settings/presentation/settings_page.dart';
 
 /// Declarative desktop router for all MiNegocio modules.
 GoRouter createAppRouter() {
@@ -53,10 +51,7 @@ GoRouter createAppRouter() {
           ),
           GoRoute(
             path: '/settings',
-            builder: (context, state) => ModulePlaceholderPage(
-              title: AppLocalizations.of(context)!.navSettings,
-              icon: Icons.settings_outlined,
-            ),
+            builder: (context, state) => const SettingsPage(),
           ),
         ],
       ),

@@ -1122,6 +1122,90 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Aún no hay ventas ni movimientos suficientes en el período seleccionado.'**
   String get reportsNoDataMessage;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil del establecimiento, modo práctica, seguridad por PIN y copias de seguridad locales'**
+  String get settingsSubtitle;
+
+  /// No description provided for @settingsBusinessSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Negocio y apariencia'**
+  String get settingsBusinessSection;
+
+  /// No description provided for @settingsModeSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo de operación (Local vs Práctica)'**
+  String get settingsModeSection;
+
+  /// No description provided for @settingsBackupsSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Copias de seguridad y restauración'**
+  String get settingsBackupsSection;
+
+  /// No description provided for @settingsSecuritySection.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguridad y roles'**
+  String get settingsSecuritySection;
+
+  /// No description provided for @settingsAuditSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Bitácora de auditoría reciente'**
+  String get settingsAuditSection;
+
+  /// No description provided for @actionSaveProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar configuración'**
+  String get actionSaveProfile;
+
+  /// No description provided for @actionCreateBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear respaldo ahora'**
+  String get actionCreateBackup;
+
+  /// No description provided for @actionRestoreBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar desde archivo'**
+  String get actionRestoreBackup;
+
+  /// No description provided for @actionVerifyBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificar integridad'**
+  String get actionVerifyBackup;
+
+  /// No description provided for @actionSeedPractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar datos de ejemplo'**
+  String get actionSeedPractice;
+
+  /// No description provided for @actionResetPractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar base de práctica'**
+  String get actionResetPractice;
+
+  /// No description provided for @actionConfigurePin.
+  ///
+  /// In es, this message translates to:
+  /// **'Configurar PIN'**
+  String get actionConfigurePin;
+
+  /// No description provided for @actionSwitchRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar rol'**
+  String get actionSwitchRole;
 }
 
 class _AppLocalizationsDelegate
