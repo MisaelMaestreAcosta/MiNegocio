@@ -402,6 +402,26 @@ class Expenses extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Offline WhatsApp custom jobs and customer product requests (RN07 / CA06).
+class Orders extends Table {
+  TextColumn get id => text()();
+  TextColumn get operationKey => text().unique()();
+  TextColumn get orderKind => text()();
+  TextColumn get customerName => text().nullable()();
+  TextColumn get contactRef => text().nullable()();
+  TextColumn get description => text()();
+  TextColumn get dueDate => text().nullable()();
+  IntColumn get agreedPriceCop4 => integer().nullable()();
+  TextColumn get status => text().withDefault(const Constant('PENDING'))();
+  TextColumn get linkedSaleId => text().nullable().references(Sales, #id)();
+  TextColumn get notes => text().nullable()();
+  TextColumn get createdAt => text()();
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Formats a [DateTime] as a local YYYY-MM-DD business date string.
 String formatIsoDate(DateTime date) {
   final y = date.year.toString().padLeft(4, '0');
@@ -433,6 +453,7 @@ String formatIsoDate(DateTime date) {
     DailyClosures,
     ExpenseCategories,
     Expenses,
+    Orders,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -449,7 +470,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -458,6 +479,10 @@ class AppDatabase extends _$AppDatabase {
       await customStatement(
         'CREATE UNIQUE INDEX IF NOT EXISTS idx_daily_closures_current_date '
         'ON daily_closures(business_date) WHERE is_current = 1;',
+      );
+      await customStatement(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_unique_sale '
+        'ON orders(linked_sale_id) WHERE linked_sale_id IS NOT NULL;',
       );
     },
     onUpgrade: (m, from, to) async {
@@ -485,6 +510,13 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5) {
         await m.createTable(expenseCategories);
         await m.createTable(expenses);
+      }
+      if (from < 6) {
+        await m.createTable(orders);
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_unique_sale '
+          'ON orders(linked_sale_id) WHERE linked_sale_id IS NOT NULL;',
+        );
       }
     },
     beforeOpen: (details) async {
