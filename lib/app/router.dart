@@ -1,0 +1,60 @@
+import 'package:go_router/go_router.dart';
+import 'package:mi_negocio/app/app_shell.dart';
+import 'package:mi_negocio/features/finance/presentation/cash_page.dart';
+import 'package:mi_negocio/features/finance/presentation/expenses_page.dart';
+import 'package:mi_negocio/features/home/presentation/home_page.dart';
+import 'package:mi_negocio/features/inventory/presentation/inventory_page.dart';
+import 'package:mi_negocio/features/orders/presentation/orders_page.dart';
+import 'package:mi_negocio/features/purchases/presentation/purchases_page.dart';
+import 'package:mi_negocio/features/reports/presentation/profit_loss_page.dart';
+import 'package:mi_negocio/features/sales/presentation/sales_page.dart';
+import 'package:mi_negocio/features/settings/presentation/settings_page.dart';
+
+/// Declarative desktop router for all MiNegocio modules.
+GoRouter createAppRouter() {
+  return GoRouter(
+    initialLocation: '/',
+    routes: [
+      ShellRoute(
+        builder: (context, state, child) {
+          return AppShell(currentPath: state.uri.path, child: child);
+        },
+        routes: [
+          GoRoute(path: '/', builder: (context, state) => const HomePage()),
+          GoRoute(
+            path: '/inventory',
+            builder: (context, state) => const InventoryPage(),
+          ),
+          GoRoute(
+            path: '/sales',
+            builder: (context, state) => const SalesPage(),
+          ),
+          GoRoute(
+            path: '/purchases',
+            builder: (context, state) => const PurchasesPage(),
+          ),
+          GoRoute(
+            path: '/expenses',
+            builder: (context, state) => const ExpensesPage(),
+          ),
+          GoRoute(
+            path: '/profit-loss',
+            builder: (context, state) => const ProfitLossPage(),
+          ),
+          GoRoute(
+            path: '/cash',
+            builder: (context, state) => const CashPage(),
+          ),
+          GoRoute(
+            path: '/orders',
+            builder: (context, state) => const OrdersPage(),
+          ),
+          GoRoute(
+            path: '/settings',
+            builder: (context, state) => const SettingsPage(),
+          ),
+        ],
+      ),
+    ],
+  );
+}
